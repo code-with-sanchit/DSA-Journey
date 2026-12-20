@@ -61,4 +61,24 @@ class SegregateOddEvenNodes {
         }
         return head;
     }
+
+    // Optimal: maintain odd and even pointers and link odd tail to even head
+    static Node oddEvenOptimal(Node head) {
+        if (head == null || head.next == null) return head;
+        Node odd = head, even = head.next, evenHead = even;
+        while (even != null && even.next != null) {
+            odd.next = even.next;
+            odd = odd.next;
+            even.next = odd.next;
+            even = even.next;
+        }
+        odd.next = evenHead;
+        return head;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(toStr(oddEvenBrute(fromArray(new int[]{1, 2, 3, 4, 5}))));
+        System.out.println(toStr(oddEvenOptimal(fromArray(new int[]{2, 1, 3, 5, 6, 4, 7}))));
+        System.out.println(toStr(oddEvenOptimal(fromArray(new int[]{10}))));
+    }
 }
