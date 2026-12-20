@@ -16,4 +16,25 @@ class XOROfNumbersInRange {
         for (int i = l; i <= r; i++) xr ^= i;
         return xr;
     }
+
+    // Optimal O(1): prefix XOR from 1..n follows cycle mod 4
+    static int xor1ToN(int n) {
+        if (n <= 0) return 0;
+        int rem = n % 4;
+        if (rem == 0) return n;
+        if (rem == 1) return 1;
+        if (rem == 2) return n + 1;
+        return 0;
+    }
+
+    static int rangeXorOptimal(int l, int r) {
+        if (l > r) return 0;
+        return xor1ToN(r) ^ xor1ToN(l - 1);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(rangeXorBrute(4, 8));
+        System.out.println(rangeXorOptimal(4, 8));
+        System.out.println(rangeXorOptimal(1, 100));
+    }
 }
