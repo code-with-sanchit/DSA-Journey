@@ -19,4 +19,21 @@ class SearchIn2DMatrixII {
         }
         return false;
     }
+
+    // Better: binary search each row
+    static boolean searchBetter(int[][] mat, int target) {
+        if (mat == null || mat.length == 0 || mat[0].length == 0) return false;
+        int n = mat[0].length;
+        for (int[] row : mat) {
+            if (target < row[0] || target > row[n - 1]) continue;
+            int l = 0, r = n - 1;
+            while (l <= r) {
+                int m = l + (r - l) / 2;
+                if (row[m] == target) return true;
+                if (row[m] < target) l = m + 1;
+                else r = m - 1;
+            }
+        }
+        return false;
+    }
 }
