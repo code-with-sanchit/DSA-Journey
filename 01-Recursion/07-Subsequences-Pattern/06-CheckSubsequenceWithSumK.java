@@ -1,0 +1,32 @@
+/**
+ * Problem: Check if any subsequence sums to K (non-negative integers)
+ * Difficulty: Medium
+ * Pattern: Recursion / Memoization / DP
+ * Approach: Try take/skip recursively, cache states, or fill a 1D boolean DP array.
+ * TC: O(2^N) brute, O(N * K) better/optimal
+ * SC: O(N * K) better, O(K) optimal
+ */
+
+class CheckSubsequenceWithSumK {
+
+    // Brute: recursive check with early pruning
+    static boolean existsRec(int[] arr, int idx, int target) {
+        if (target == 0) {
+            return true;
+        }
+        if (idx == arr.length || target < 0) {
+            return false;
+        }
+        if (existsRec(arr, idx + 1, target - arr[idx])) {
+            return true;
+        }
+        return existsRec(arr, idx + 1, target);
+    }
+
+    static boolean checkBrute(int[] arr, int k) {
+        if (arr == null || k < 0) {
+            return false;
+        }
+        return existsRec(arr, 0, k);
+    }
+}
