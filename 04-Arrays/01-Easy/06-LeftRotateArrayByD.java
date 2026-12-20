@@ -26,4 +26,19 @@ class LeftRotateArrayByD {
             arr[n - 1] = first;
         }
     }
+
+    // Better: save first d elements in temp array, shift rest left, restore temp
+    static void rotateBetter(int[] arr, int d) {
+        if (arr == null || arr.length <= 1) {
+            return;
+        }
+        int n = arr.length;
+        d = ((d % n) + n) % n;
+        int[] temp = new int[d];
+        System.arraycopy(arr, 0, temp, 0, d);
+        for (int i = d; i < n; i++) {
+            arr[i - d] = arr[i];
+        }
+        System.arraycopy(temp, 0, arr, n - d, d);
+    }
 }
