@@ -13,4 +13,15 @@ class CheckIfIthBitIsSet {
         if (i < 0 || i > 30) return false;
         return (n & (1 << i)) != 0;
     }
+
+    static boolean isSetRightShift(int n, int i) {
+        if (i < 0 || i > 30) return false;
+        return ((n >> i) & 1) == 1;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isSetLeftShift(13, 2));
+        System.out.println(isSetRightShift(13, 1));
+        System.out.println(isSetRightShift(4, 2));
+    }
 }
