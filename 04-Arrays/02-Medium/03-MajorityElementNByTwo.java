@@ -31,4 +31,21 @@ class MajorityElementNByTwo {
         }
         return -1;
     }
+
+    // Better: HashMap frequency count
+    static int majorityBetter(int[] arr) {
+        if (arr == null || arr.length == 0) {
+            return -1;
+        }
+        Map<Integer, Integer> freq = new HashMap<>();
+        int need = arr.length / 2;
+        for (int num : arr) {
+            int cnt = freq.getOrDefault(num, 0) + 1;
+            if (cnt > need) {
+                return num;
+            }
+            freq.put(num, cnt);
+        }
+        return -1;
+    }
 }
