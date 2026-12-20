@@ -20,4 +20,24 @@ class LargestElement {
         Arrays.sort(copy);
         return copy[copy.length - 1];
     }
+
+    // Optimal: scan once keeping track of the maximum value
+    static int largestOptimal(int[] arr) {
+        if (arr == null || arr.length == 0) {
+            return -1;
+        }
+        int max = arr[0];
+        for (int i = 1; i < arr.length; i++) {
+            if (arr[i] > max) {
+                max = arr[i];
+            }
+        }
+        return max;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(largestBrute(new int[]{2, 5, 1, 3, 0}));
+        System.out.println(largestOptimal(new int[]{-5, -2, -9}));
+        System.out.println(largestOptimal(new int[0]));
+    }
 }
