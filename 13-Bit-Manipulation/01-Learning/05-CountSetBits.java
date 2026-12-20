@@ -18,4 +18,20 @@ class CountSetBits {
         }
         return cnt;
     }
+
+    // Optimal: Brian Kernighan removes one set bit per iteration
+    static int countOptimal(int n) {
+        int cnt = 0;
+        while (n != 0) {
+            n &= (n - 1);
+            cnt++;
+        }
+        return cnt;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(countBrute(13));
+        System.out.println(countOptimal(255));
+        System.out.println(countOptimal(0));
+    }
 }
