@@ -22,4 +22,24 @@ class PowXN {
         }
         return ans;
     }
+
+    // Better: recursive fast exponentiation
+    static double fastRec(double x, long exp) {
+        if (exp == 0) {
+            return 1.0;
+        }
+        double half = fastRec(x, exp / 2);
+        if (exp % 2 == 0) {
+            return half * half;
+        }
+        return half * half * x;
+    }
+
+    static double powRecursive(double x, int n) {
+        long exp = n;
+        if (exp < 0) {
+            return 1.0 / fastRec(x, -exp);
+        }
+        return fastRec(x, exp);
+    }
 }
