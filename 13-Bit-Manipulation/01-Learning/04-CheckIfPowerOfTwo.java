@@ -15,4 +15,15 @@ class CheckIfPowerOfTwo {
         while (n % 2 == 0) n /= 2;
         return n == 1;
     }
+
+    // Optimal: powers of two have exactly one set bit
+    static boolean isPow2Optimal(int n) {
+        return n > 0 && (n & (n - 1)) == 0;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isPow2Brute(16));
+        System.out.println(isPow2Optimal(18));
+        System.out.println(isPow2Optimal(0));
+    }
 }
