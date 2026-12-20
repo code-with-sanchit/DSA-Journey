@@ -38,4 +38,27 @@ class ArmstrongNumber {
         }
         return sum == n;
     }
+
+    // Optimal: recursive sum of digit powers
+    static int powerSumRecursive(int n, int digits) {
+        if (n == 0) {
+            return 0;
+        }
+        int d = n % 10;
+        return (int) Math.pow(d, digits) + powerSumRecursive(n / 10, digits);
+    }
+
+    static boolean isArmstrongRecursive(int n) {
+        if (n < 0) {
+            return false;
+        }
+        int digits = countDigits(n);
+        return powerSumRecursive(n, digits) == n;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("153 loop: " + isArmstrongLoop(153));
+        System.out.println("370 rec: " + isArmstrongRecursive(370));
+        System.out.println("123 rec: " + isArmstrongRecursive(123));
+    }
 }
