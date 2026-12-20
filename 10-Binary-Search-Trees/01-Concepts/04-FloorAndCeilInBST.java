@@ -37,4 +37,27 @@ class FloorAndCeilInBST {
         }
         return floor;
     }
+
+    // Ceil: smallest value >= key
+    static int findCeil(Node root, int key) {
+        int ceil = -1;
+        Node cur = root;
+        while (cur != null) {
+            if (cur.val == key) return key;
+            if (cur.val > key) {
+                ceil = cur.val;
+                cur = cur.left;
+            } else {
+                cur = cur.right;
+            }
+        }
+        return ceil;
+    }
+
+    public static void main(String[] args) {
+        Node r = sampleBST();
+        System.out.println("floor 9: " + findFloor(r, 9) + " ceil 9: " + findCeil(r, 9));
+        System.out.println("floor 1: " + findFloor(r, 1) + " ceil 1: " + findCeil(r, 1));
+        System.out.println("floor 10: " + findFloor(r, 10));
+    }
 }
