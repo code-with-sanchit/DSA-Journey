@@ -48,4 +48,32 @@ class SecondLargestElement {
         }
         return found ? second : -1;
     }
+
+    // Optimal: maintain both largest and second largest in one scan
+    static int secondLargestOptimal(int[] arr) {
+        if (arr == null || arr.length < 2) {
+            return -1;
+        }
+        int largest = arr[0];
+        boolean hasSecond = false;
+        int second = Integer.MIN_VALUE;
+        for (int i = 1; i < arr.length; i++) {
+            int num = arr[i];
+            if (num > largest) {
+                second = largest;
+                largest = num;
+                hasSecond = true;
+            } else if (num < largest && (!hasSecond || num > second)) {
+                second = num;
+                hasSecond = true;
+            }
+        }
+        return hasSecond ? second : -1;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(secondLargestBrute(new int[]{1, 2, 4, 7, 7, 5}));
+        System.out.println(secondLargestBetter(new int[]{10, 10, 10}));
+        System.out.println(secondLargestOptimal(new int[]{12, 35, 1, 10, 34, 1}));
+    }
 }
