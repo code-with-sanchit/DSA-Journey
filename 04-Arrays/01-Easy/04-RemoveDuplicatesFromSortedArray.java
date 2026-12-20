@@ -28,4 +28,31 @@ class RemoveDuplicatesFromSortedArray {
         }
         return idx;
     }
+
+    // Optimal: slow pointer marks last unique slot while fast pointer scans
+    static int removeOptimal(int[] arr) {
+        if (arr == null || arr.length == 0) {
+            return 0;
+        }
+        int i = 0;
+        for (int j = 1; j < arr.length; j++) {
+            if (arr[j] != arr[i]) {
+                i++;
+                arr[i] = arr[j];
+            }
+        }
+        return i + 1;
+    }
+
+    public static void main(String[] args) {
+        int[] a = {1, 1, 2, 2, 3, 4, 4};
+        int k1 = removeBrute(a);
+        System.out.println(k1 + " -> " + Arrays.toString(Arrays.copyOf(a, k1)));
+
+        int[] b = {0, 0, 1, 1, 1, 2, 2, 3};
+        int k2 = removeOptimal(b);
+        System.out.println(k2 + " -> " + Arrays.toString(Arrays.copyOf(b, k2)));
+
+        System.out.println(removeOptimal(new int[0]));
+    }
 }
