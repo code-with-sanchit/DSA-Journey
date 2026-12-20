@@ -29,4 +29,31 @@ class InsertNodeInBST {
         else if (val > root.val) root.right = insertRec(root.right, val);
         return root;
     }
+
+    // Optimal iterative insertion in O(1) space
+    static Node insertIter(Node root, int val) {
+        if (root == null) return new Node(val);
+        Node cur = root;
+        while (true) {
+            if (val < cur.val) {
+                if (cur.left == null) { cur.left = new Node(val); break; }
+                cur = cur.left;
+            } else if (val > cur.val) {
+                if (cur.right == null) { cur.right = new Node(val); break; }
+                cur = cur.right;
+            } else {
+                break;
+            }
+        }
+        return root;
+    }
+
+    public static void main(String[] args) {
+        Node r = sampleBST();
+        insertRec(r, 5);
+        insertIter(r, 13);
+        System.out.println(r.left.right.left.val);
+        System.out.println(r.right.right.left.val);
+        System.out.println(insertIter(null, 7).val);
+    }
 }
