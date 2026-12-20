@@ -19,4 +19,21 @@ class GCDOfTwoNumbers {
         }
         return 1;
     }
+
+    // Optimal: iterative Euclidean algorithm
+    static int gcdOptimal(int a, int b) {
+        if (a < 0 || b < 0) return -1;
+        while (b != 0) {
+            int rem = a % b;
+            a = b;
+            b = rem;
+        }
+        return a;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(gcdBrute(20, 15));
+        System.out.println(gcdOptimal(52, 10));
+        System.out.println(gcdOptimal(0, 7));
+    }
 }
