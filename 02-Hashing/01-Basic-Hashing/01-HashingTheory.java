@@ -39,4 +39,25 @@ class HashingTheory {
         }
         return freq;
     }
+
+    // Optimal (general keys): HashMap handles large or negative integers
+    static Map<Integer, Integer> buildMapHash(int[] arr) {
+        Map<Integer, Integer> freq = new HashMap<>();
+        if (arr == null) {
+            return freq;
+        }
+        for (int num : arr) {
+            freq.put(num, freq.getOrDefault(num, 0) + 1);
+        }
+        return freq;
+    }
+
+    public static void main(String[] args) {
+        int[] arr = {1, 2, 1, 3, 2, 1};
+        System.out.println("brute count of 1: " + countBrute(arr, 1));
+        int[] table = buildArrayHash(arr, 10);
+        System.out.println("array hash of 2: " + table[2]);
+        Map<Integer, Integer> map = buildMapHash(new int[]{-5, 1000000, -5, 2});
+        System.out.println("map hash of -5: " + map.getOrDefault(-5, 0));
+    }
 }
