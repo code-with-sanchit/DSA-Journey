@@ -36,4 +36,26 @@ class InorderSuccessorAndPredecessor {
         }
         return ans;
     }
+
+    // Find largest value strictly smaller than key
+    static int predecessor(Node root, int key) {
+        int ans = -1;
+        Node cur = root;
+        while (cur != null) {
+            if (cur.val < key) {
+                ans = cur.val;
+                cur = cur.right;
+            } else {
+                cur = cur.left;
+            }
+        }
+        return ans;
+    }
+
+    public static void main(String[] args) {
+        Node r = sampleBST();
+        System.out.println("pred 8: " + predecessor(r, 8) + " succ 8: " + successor(r, 8));
+        System.out.println("pred 2: " + predecessor(r, 2) + " succ 14: " + successor(r, 14));
+        System.out.println("pred 9: " + predecessor(r, 9) + " succ 9: " + successor(r, 9));
+    }
 }
