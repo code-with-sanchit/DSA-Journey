@@ -19,4 +19,22 @@ class FactorialofN {
         }
         return n * factorialRecursive(n - 1);
     }
+
+    // Optimal: iterative loop uses constant space
+    static long factorialIterative(int n) {
+        if (n < 0) {
+            return -1;
+        }
+        long res = 1;
+        for (int i = 2; i <= n; i++) {
+            res *= i;
+        }
+        return res;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("5! rec: " + factorialRecursive(5));
+        System.out.println("6! iter: " + factorialIterative(6));
+        System.out.println("-2! iter: " + factorialIterative(-2));
+    }
 }
