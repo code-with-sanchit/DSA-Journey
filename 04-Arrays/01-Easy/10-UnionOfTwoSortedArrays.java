@@ -24,4 +24,36 @@ class UnionOfTwoSortedArrays {
         }
         return new ArrayList<>(set);
     }
+
+    // Optimal: two pointers merge while checking last added value for duplicates
+    static void addUnique(List<Integer> list, int val) {
+        if (list.isEmpty() || list.get(list.size() - 1) != val) {
+            list.add(val);
+        }
+    }
+
+    static List<Integer> unionOptimal(int[] a, int[] b) {
+        List<Integer> res = new ArrayList<>();
+        if (a == null) a = new int[0];
+        if (b == null) b = new int[0];
+        int i = 0, j = 0;
+        while (i < a.length && j < b.length) {
+            if (a[i] <= b[j]) {
+                addUnique(res, a[i++]);
+            } else {
+                addUnique(res, b[j++]);
+            }
+        }
+        while (i < a.length) addUnique(res, a[i++]);
+        while (j < b.length) addUnique(res, b[j++]);
+        return res;
+    }
+
+    public static void main(String[] args) {
+        int[] a = {1, 2, 3, 4, 5};
+        int[] b = {2, 3, 4, 4, 5, 6};
+        System.out.println("brute: " + unionBrute(a, b));
+        System.out.println("optimal: " + unionOptimal(a, b));
+        System.out.println("empty: " + unionOptimal(new int[0], new int[]{1, 1, 2}));
+    }
 }
