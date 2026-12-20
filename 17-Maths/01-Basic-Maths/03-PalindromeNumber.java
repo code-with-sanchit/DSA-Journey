@@ -16,4 +16,21 @@ class PalindromeNumber {
         while (tmp > 0) { rev = rev * 10 + tmp % 10; tmp /= 10; }
         return rev == x;
     }
+
+    // Optimal: reverse only half the digits
+    static boolean isPalOptimal(int x) {
+        if (x < 0 || (x % 10 == 0 && x != 0)) return false;
+        int rev = 0;
+        while (x > rev) {
+            rev = rev * 10 + x % 10;
+            x /= 10;
+        }
+        return x == rev || x == rev / 10;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isPalBrute(121));
+        System.out.println(isPalOptimal(-121));
+        System.out.println(isPalOptimal(1221));
+    }
 }
