@@ -28,4 +28,28 @@ class RemoveOutermostParentheses {
         }
         return sb.toString();
     }
+
+    // Optimal: replace stack with integer balance counter
+    static String removeOptimal(String s) {
+        if (s == null || s.isEmpty()) return "";
+        StringBuilder sb = new StringBuilder();
+        int depth = 0;
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c == '(') {
+                if (depth > 0) sb.append(c);
+                depth++;
+            } else {
+                depth--;
+                if (depth > 0) sb.append(c);
+            }
+        }
+        return sb.toString();
+    }
+
+    public static void main(String[] args) {
+        System.out.println(removeBrute("(()())(())"));
+        System.out.println(removeOptimal("(()())(())(()(()))"));
+        System.out.println(removeOptimal("()()"));
+    }
 }
