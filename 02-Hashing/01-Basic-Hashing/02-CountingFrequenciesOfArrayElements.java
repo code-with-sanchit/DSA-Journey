@@ -35,4 +35,23 @@ class CountingFrequenciesOfArrayElements {
         }
         return res;
     }
+
+    // Optimal: single pass frequency count with HashMap
+    static Map<Integer, Integer> countOptimal(int[] arr) {
+        Map<Integer, Integer> freq = new HashMap<>();
+        if (arr == null || arr.length == 0) {
+            return freq;
+        }
+        for (int num : arr) {
+            freq.put(num, freq.getOrDefault(num, 0) + 1);
+        }
+        return freq;
+    }
+
+    public static void main(String[] args) {
+        int[] a1 = {10, 5, 10, 15, 10, 5};
+        System.out.println("brute: " + countBrute(a1));
+        System.out.println("optimal: " + countOptimal(a1));
+        System.out.println("empty: " + countOptimal(new int[0]));
+    }
 }
