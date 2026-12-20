@@ -20,4 +20,27 @@ class LongestHappyPrefix {
         }
         return "";
     }
+
+    // Optimal: last entry of LPS array is the longest happy prefix length
+    static String happyOptimal(String s) {
+        if (s == null || s.length() <= 1) return "";
+        int n = s.length();
+        int[] lps = new int[n];
+        for (int i = 1, len = 0; i < n; ) {
+            if (s.charAt(i) == s.charAt(len)) {
+                lps[i++] = ++len;
+            } else if (len > 0) {
+                len = lps[len - 1];
+            } else {
+                lps[i++] = 0;
+            }
+        }
+        return s.substring(0, lps[n - 1]);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(happyBrute("level"));
+        System.out.println(happyOptimal("ababab"));
+        System.out.println(happyOptimal("abc"));
+    }
 }
