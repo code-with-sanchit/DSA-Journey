@@ -20,4 +20,30 @@ class SquareRoot {
         }
         return ans;
     }
+
+    // Optimal: binary search over [0..n]
+    static int sqrtOptimal(int n) {
+        if (n < 0) {
+            return -1;
+        }
+        int low = 0, high = n, ans = 0;
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+            long sq = (long) mid * mid;
+            if (sq == n) return mid;
+            if (sq < n) {
+                ans = mid;
+                low = mid + 1;
+            } else {
+                high = mid - 1;
+            }
+        }
+        return ans;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(sqrtBrute(28));
+        System.out.println(sqrtOptimal(36));
+        System.out.println(sqrtOptimal(0));
+    }
 }
