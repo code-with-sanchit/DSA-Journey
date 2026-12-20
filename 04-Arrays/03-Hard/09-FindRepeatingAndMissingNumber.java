@@ -29,4 +29,22 @@ class FindRepeatingAndMissingNumber {
         }
         return new int[]{rep, mis};
     }
+
+    // Better: frequency array tracks count of each number in 1..n
+    static int[] findBetter(int[] arr) {
+        if (arr == null || arr.length == 0) {
+            return new int[]{-1, -1};
+        }
+        int n = arr.length;
+        int[] freq = new int[n + 1];
+        for (int val : arr) {
+            if (val >= 1 && val <= n) freq[val]++;
+        }
+        int rep = -1, mis = -1;
+        for (int num = 1; num <= n; num++) {
+            if (freq[num] == 2) rep = num;
+            else if (freq[num] == 0) mis = num;
+        }
+        return new int[]{rep, mis};
+    }
 }
