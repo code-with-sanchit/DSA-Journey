@@ -23,4 +23,22 @@ class ReverseAnArray {
         }
         System.arraycopy(temp, 0, arr, 0, n);
     }
+
+    // Better: swap ends recursively
+    static void reverseRecHelper(int[] arr, int left, int right) {
+        if (left >= right) {
+            return;
+        }
+        int temp = arr[left];
+        arr[left] = arr[right];
+        arr[right] = temp;
+        reverseRecHelper(arr, left + 1, right - 1);
+    }
+
+    static void reverseRecursive(int[] arr) {
+        if (arr == null || arr.length <= 1) {
+            return;
+        }
+        reverseRecHelper(arr, 0, arr.length - 1);
+    }
 }
