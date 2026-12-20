@@ -39,4 +39,36 @@ class CloneLinkedListWithRandomPointer {
         }
         return map.get(head);
     }
+
+    // Optimal: insert copies inline, wire random links, then detach lists
+    static RNode cloneOptimal(RNode head) {
+        if (head == null) return null;
+        for (RNode c = head; c != null; c = c.next.next) {
+            RNode copy = new RNode(c.val);
+            copy.next = c.next;
+            c.next = copy;
+        }
+        for (RNode c = head; c != null; c = c.next.next) {
+            if (c.random != null) {
+                c.next.random = c.random.next;
+            }
+        }
+        RNode dummy = new RNode(0), tail = dummy;
+        for (RNode c = head; c != null; c = c.next) {
+            RNode copy = c.next;
+            c.next = copy.next;
+            tail.next = copy;
+            tail = copy;
+        }
+        return dummy.next;
+    }
+
+    public static void main(String[] args) {
+        RNode a = new RNode(7), b = new RNode(13), c = new RNode(11);
+        a.next = b; b.next = c;
+        b.random = a; c.random = b;
+        System.out.println("map: " + describe(cloneMap(a)));
+        System.out.println("opt: " + describe(cloneOptimal(a)));
+        System.out.println("orig: " + describe(a));
+    }
 }
