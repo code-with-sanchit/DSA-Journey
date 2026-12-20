@@ -29,4 +29,25 @@ class NextGreaterElementII {
         }
         return res;
     }
+
+    // Optimal: iterate virtual doubled array backwards with monotonic stack
+    static int[] nge2Optimal(int[] arr) {
+        if (arr == null || arr.length == 0) return new int[0];
+        int n = arr.length;
+        int[] res = new int[n];
+        Stack<Integer> st = new Stack<>();
+        for (int i = 2 * n - 1; i >= 0; i--) {
+            int val = arr[i % n];
+            while (!st.isEmpty() && st.peek() <= val) st.pop();
+            if (i < n) res[i] = st.isEmpty() ? -1 : st.peek();
+            st.push(val);
+        }
+        return res;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(Arrays.toString(nge2Brute(new int[]{1, 2, 1})));
+        System.out.println(Arrays.toString(nge2Optimal(new int[]{5, 4, 3, 2, 1})));
+        System.out.println(Arrays.toString(nge2Optimal(new int[]{2, 10, 12, 1, 11})));
+    }
 }
