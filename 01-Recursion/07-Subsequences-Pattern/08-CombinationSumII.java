@@ -40,4 +40,41 @@ class CombinationSumII {
         helperSet(sorted, 0, target, new ArrayList<>(), set);
         return new ArrayList<>(set);
     }
+
+    // Optimal: skip duplicate values on the same depth instead of using a Set
+    static void helperOpt(int[] arr, int start, int target, List<Integer> cur, List<List<Integer>> res) {
+        if (target == 0) {
+            res.add(new ArrayList<>(cur));
+            return;
+        }
+        for (int i = start; i < arr.length; i++) {
+            if (i > start && arr[i] == arr[i - 1]) {
+                continue;
+            }
+            if (arr[i] > target) {
+                break;
+            }
+            cur.add(arr[i]);
+            helperOpt(arr, i + 1, target - arr[i], cur, res);
+            cur.remove(cur.size() - 1);
+        }
+    }
+
+    static List<List<Integer>> combinationSum2Optimal(int[] candidates, int target) {
+        List<List<Integer>> res = new ArrayList<>();
+        if (candidates == null || candidates.length == 0 || target <= 0) {
+            return res;
+        }
+        int[] sorted = Arrays.copyOf(candidates, candidates.length);
+        Arrays.sort(sorted);
+        helperOpt(sorted, 0, target, new ArrayList<>(), res);
+        return res;
+    }
+
+    public static void main(String[] args) {
+        int[] c = {10, 1, 2, 7, 6, 1, 5};
+        System.out.println("brute: " + combinationSum2Brute(c, 8));
+        System.out.println("optimal: " + combinationSum2Optimal(c, 8));
+        System.out.println("dup test: " + combinationSum2Optimal(new int[]{2, 5, 2, 1, 2}, 5));
+    }
 }
