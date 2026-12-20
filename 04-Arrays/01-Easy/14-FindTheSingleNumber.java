@@ -47,4 +47,22 @@ class FindTheSingleNumber {
         }
         return -1;
     }
+
+    // Optimal: equal pairs cancel out under XOR
+    static int singleOptimal(int[] arr) {
+        if (arr == null || arr.length == 0) {
+            return -1;
+        }
+        int xor = 0;
+        for (int val : arr) {
+            xor ^= val;
+        }
+        return xor;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(singleBrute(new int[]{4, 1, 2, 1, 2}));
+        System.out.println(singleBetter(new int[]{2, 2, 1}));
+        System.out.println(singleOptimal(new int[]{9}));
+    }
 }
