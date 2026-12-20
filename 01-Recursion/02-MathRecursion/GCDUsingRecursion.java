@@ -33,4 +33,23 @@ class GCDUsingRecursion {
         }
         return gcdRecursive(b, a % b);
     }
+
+    // Optimal: iterative Euclidean loop with O(1) space
+    static int gcdIterative(int a, int b) {
+        if (a < 0 || b < 0) {
+            return -1;
+        }
+        while (b != 0) {
+            int r = a % b;
+            a = b;
+            b = r;
+        }
+        return a;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(gcdBrute(20, 8));
+        System.out.println(gcdRecursive(48, 18));
+        System.out.println(gcdIterative(101, 10));
+    }
 }
