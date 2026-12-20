@@ -35,4 +35,28 @@ class TrappingRainWater {
         for (int i = 0; i < n; i++) water += Math.min(left[i], right[i]) - h[i];
         return water;
     }
+
+    // Optimal: two pointers advance whichever side has smaller height
+    static int trapOptimal(int[] h) {
+        if (h == null || h.length <= 2) return 0;
+        int l = 0, r = h.length - 1, lMax = 0, rMax = 0, water = 0;
+        while (l <= r) {
+            if (h[l] <= h[r]) {
+                if (h[l] >= lMax) lMax = h[l];
+                else water += lMax - h[l];
+                l++;
+            } else {
+                if (h[r] >= rMax) rMax = h[r];
+                else water += rMax - h[r];
+                r--;
+            }
+        }
+        return water;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(trapBrute(new int[]{0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1}));
+        System.out.println(trapBetter(new int[]{4, 2, 0, 3, 2, 5}));
+        System.out.println(trapOptimal(new int[]{2, 2, 2}));
+    }
 }
