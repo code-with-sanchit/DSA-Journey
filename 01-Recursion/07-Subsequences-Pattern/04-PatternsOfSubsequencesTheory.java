@@ -26,4 +26,18 @@ class PatternsOfSubsequencesTheory {
 
         collectAll(arr, idx + 1, sum, k, cur, res);
     }
+
+    // Pattern 2: stop as soon as one matching subsequence is found
+    static boolean findOne(int[] arr, int idx, int sum, int k, List<Integer> cur) {
+        if (idx == arr.length) {
+            return sum == k;
+        }
+        cur.add(arr[idx]);
+        if (findOne(arr, idx + 1, sum + arr[idx], k, cur)) {
+            return true;
+        }
+        cur.remove(cur.size() - 1);
+
+        return findOne(arr, idx + 1, sum, k, cur);
+    }
 }
