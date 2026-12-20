@@ -39,4 +39,28 @@ class InorderTraversal {
         dfs(root, res);
         return res;
     }
+
+    // Iterative inorder with explicit stack
+    static List<Integer> inorderIter(Node root) {
+        List<Integer> res = new ArrayList<>();
+        Stack<Node> st = new Stack<>();
+        Node cur = root;
+        while (cur != null || !st.isEmpty()) {
+            while (cur != null) {
+                st.push(cur);
+                cur = cur.left;
+            }
+            cur = st.pop();
+            res.add(cur.val);
+            cur = cur.right;
+        }
+        return res;
+    }
+
+    public static void main(String[] args) {
+        Node root = sampleTree();
+        System.out.println(inorderRec(root));
+        System.out.println(inorderIter(root));
+        System.out.println(inorderIter(null));
+    }
 }
