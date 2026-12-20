@@ -43,4 +43,21 @@ class SearchInLinkedList {
         if (head.data == target) return true;
         return searchRec(head.next, target);
     }
+
+    // Optimal: iterative scan
+    static boolean searchIter(Node head, int target) {
+        Node cur = head;
+        while (cur != null) {
+            if (cur.data == target) return true;
+            cur = cur.next;
+        }
+        return false;
+    }
+
+    public static void main(String[] args) {
+        Node h = fromArray(new int[]{5, 10, 15, 20});
+        System.out.println(searchRec(h, 15));
+        System.out.println(searchIter(h, 99));
+        System.out.println(searchIter(null, 5));
+    }
 }
