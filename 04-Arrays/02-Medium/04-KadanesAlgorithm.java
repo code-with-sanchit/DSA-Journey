@@ -46,4 +46,26 @@ class KadanesAlgorithm {
         }
         return best;
     }
+
+    // Optimal: Kadane resets running sum whenever starting fresh is better
+    static int maxSumOptimal(int[] arr) {
+        if (arr == null || arr.length == 0) {
+            return 0;
+        }
+        int cur = arr[0];
+        int best = arr[0];
+        for (int i = 1; i < arr.length; i++) {
+            cur = Math.max(arr[i], cur + arr[i]);
+            if (cur > best) {
+                best = cur;
+            }
+        }
+        return best;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(maxSumBrute(new int[]{-2, 1, -3, 4, -1, 2, 1, -5, 4}));
+        System.out.println(maxSumBetter(new int[]{1}));
+        System.out.println(maxSumOptimal(new int[]{-3, -5, -2, -8}));
+    }
 }
