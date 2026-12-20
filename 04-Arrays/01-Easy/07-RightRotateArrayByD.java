@@ -26,4 +26,19 @@ class RightRotateArrayByD {
             arr[0] = last;
         }
     }
+
+    // Better: save last d elements, shift prefix right, place saved elements at front
+    static void rotateBetter(int[] arr, int d) {
+        if (arr == null || arr.length <= 1) {
+            return;
+        }
+        int n = arr.length;
+        d = ((d % n) + n) % n;
+        int[] temp = new int[d];
+        System.arraycopy(arr, n - d, temp, 0, d);
+        for (int i = n - d - 1; i >= 0; i--) {
+            arr[i + d] = arr[i];
+        }
+        System.arraycopy(temp, 0, arr, 0, d);
+    }
 }
