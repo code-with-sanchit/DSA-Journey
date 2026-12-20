@@ -40,4 +40,33 @@ class MergeSort {
         sortRecursive(arr, mid + 1, high);
         merge(arr, low, mid, high);
     }
+
+    // Optimal (bottom-up iterative): avoids recursion call stack overhead
+    static void sortIterative(int[] arr) {
+        if (arr == null || arr.length <= 1) {
+            return;
+        }
+        int n = arr.length;
+        for (int size = 1; size < n; size *= 2) {
+            for (int low = 0; low < n - size; low += 2 * size) {
+                int mid = low + size - 1;
+                int high = Math.min(low + 2 * size - 1, n - 1);
+                merge(arr, low, mid, high);
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        int[] a = {38, 27, 43, 3, 9, 82, 10};
+        sortRecursive(a, 0, a.length - 1);
+        System.out.println(Arrays.toString(a));
+
+        int[] b = {5, 2, 4, 6, 1, 3};
+        sortIterative(b);
+        System.out.println(Arrays.toString(b));
+
+        int[] c = {42};
+        sortIterative(c);
+        System.out.println(Arrays.toString(c));
+    }
 }
