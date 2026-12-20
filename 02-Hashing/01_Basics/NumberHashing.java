@@ -25,4 +25,18 @@ class NumberHashing {
         }
         return cnt;
     }
+
+    // Better: direct frequency array for small non-negative range
+    static int[] buildTable(int[] arr, int maxVal) {
+        if (arr == null || maxVal < 0) {
+            return new int[0];
+        }
+        int[] freq = new int[maxVal + 1];
+        for (int num : arr) {
+            if (num >= 0 && num <= maxVal) {
+                freq[num]++;
+            }
+        }
+        return freq;
+    }
 }
