@@ -48,4 +48,23 @@ class DetectLoop {
         }
         return false;
     }
+
+    // Optimal: Floyd's slow and fast pointers meet inside any cycle
+    static boolean hasCycleOptimal(Node head) {
+        Node slow = head, fast = head;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+            if (slow == fast) return true;
+        }
+        return false;
+    }
+
+    public static void main(String[] args) {
+        Node a = fromArray(new int[]{1, 2, 3, 4});
+        a.next.next.next.next = a.next;
+        System.out.println(hasCycleBrute(a));
+        System.out.println(hasCycleOptimal(a));
+        System.out.println(hasCycleOptimal(fromArray(new int[]{1, 2, 3})));
+    }
 }
