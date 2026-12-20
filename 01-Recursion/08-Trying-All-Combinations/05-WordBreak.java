@@ -33,4 +33,30 @@ class WordBreak {
         }
         return canBreakBruteHelper(s, 0, new HashSet<>(wordDict));
     }
+
+    // Better: memoize start indices (0 unknown, 1 false, 2 true)
+    static boolean canBreakMemo(String s, int start, Set<String> dict, byte[] dp) {
+        if (start == s.length()) {
+            return true;
+        }
+        if (dp[start] != 0) {
+            return dp[start] == 2;
+        }
+        for (int end = start + 1; end <= s.length(); end++) {
+            if (dict.contains(s.substring(start, end)) && canBreakMemo(s, end, dict, dp)) {
+                dp[start] = 2;
+                return true;
+            }
+        }
+        dp[start] = 1;
+        return false;
+    }
+
+    static boolean wordBreakBetter(String s, List<String> wordDict) {
+        if (s == null || wordDict == null) {
+            return false;
+        }
+        byte[] dp = new byte[s.length()];
+        return canBreakMemo(s, 0, new HashSet<>(wordDict), dp);
+    }
 }
