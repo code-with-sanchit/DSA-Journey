@@ -29,4 +29,19 @@ class FindMinAndMaxInBST {
         while (cur.left != null) cur = cur.left;
         return cur.val;
     }
+
+    // Maximum sits at the rightmost node
+    static int findMax(Node root) {
+        if (root == null) return -1;
+        Node cur = root;
+        while (cur.right != null) cur = cur.right;
+        return cur.val;
+    }
+
+    public static void main(String[] args) {
+        Node r = sampleBST();
+        System.out.println("min: " + findMin(r));
+        System.out.println("max: " + findMax(r));
+        System.out.println("empty: " + findMin(null));
+    }
 }
