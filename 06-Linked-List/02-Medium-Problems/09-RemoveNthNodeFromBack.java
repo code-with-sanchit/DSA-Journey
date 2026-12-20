@@ -49,4 +49,28 @@ class RemoveNthNodeFromBack {
         cur.next = cur.next.next;
         return head;
     }
+
+    // Optimal: maintain gap of n nodes between fast and slow pointers
+    static Node removeOptimal(Node head, int n) {
+        if (head == null || n <= 0) return head;
+        Node fast = head;
+        for (int i = 0; i < n; i++) {
+            if (fast == null) return head;
+            fast = fast.next;
+        }
+        if (fast == null) return head.next;
+        Node slow = head;
+        while (fast.next != null) {
+            slow = slow.next;
+            fast = fast.next;
+        }
+        slow.next = slow.next.next;
+        return head;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(toStr(removeBrute(fromArray(new int[]{1, 2, 3, 4, 5}), 2)));
+        System.out.println(toStr(removeOptimal(fromArray(new int[]{1, 2}), 2)));
+        System.out.println(toStr(removeOptimal(fromArray(new int[]{1}), 1)));
+    }
 }
