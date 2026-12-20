@@ -1,0 +1,22 @@
+/**
+ * Problem: Search target in a fully sorted M x N matrix (each row starts greater than previous row ends)
+ * Difficulty: Medium
+ * Pattern: Binary Search on Flattened Matrix
+ * Approach: Full matrix scan as brute, binary search inside matching row as better, virtual 1D binary search as optimal.
+ * TC: O(M * N) brute, O(M + log N) better, O(log(M * N)) optimal
+ * SC: O(1)
+ */
+
+class SearchIn2DMatrixI {
+
+    // Brute: scan every cell
+    static boolean searchBrute(int[][] mat, int target) {
+        if (mat == null || mat.length == 0 || mat[0].length == 0) return false;
+        for (int[] row : mat) {
+            for (int val : row) {
+                if (val == target) return true;
+            }
+        }
+        return false;
+    }
+}
