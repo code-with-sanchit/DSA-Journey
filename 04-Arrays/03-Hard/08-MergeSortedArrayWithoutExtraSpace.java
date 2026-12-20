@@ -27,4 +27,22 @@ class MergeSortedArrayWithoutExtraSpace {
         System.arraycopy(temp, 0, a, 0, m);
         System.arraycopy(temp, m, b, 0, n);
     }
+
+    // Better: swap largest of a with smallest of b while out of order, then sort both
+    static void mergeBetter(int[] a, int[] b) {
+        if (a == null || b == null) {
+            return;
+        }
+        int i = a.length - 1;
+        int j = 0;
+        while (i >= 0 && j < b.length && a[i] > b[j]) {
+            int t = a[i];
+            a[i] = b[j];
+            b[j] = t;
+            i--;
+            j++;
+        }
+        Arrays.sort(a);
+        Arrays.sort(b);
+    }
 }
