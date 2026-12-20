@@ -35,4 +35,24 @@ class IntersectionOfTwoSortedArrays {
         }
         return res;
     }
+
+    // Better: frequency map on second array
+    static List<Integer> intersectionBetter(int[] a, int[] b) {
+        List<Integer> res = new ArrayList<>();
+        if (a == null || b == null) {
+            return res;
+        }
+        Map<Integer, Integer> freq = new HashMap<>();
+        for (int num : b) {
+            freq.put(num, freq.getOrDefault(num, 0) + 1);
+        }
+        for (int num : a) {
+            int cnt = freq.getOrDefault(num, 0);
+            if (cnt > 0) {
+                res.add(num);
+                freq.put(num, cnt - 1);
+            }
+        }
+        return res;
+    }
 }
