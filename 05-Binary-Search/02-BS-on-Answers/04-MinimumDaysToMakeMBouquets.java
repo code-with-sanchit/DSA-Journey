@@ -40,4 +40,33 @@ class MinimumDaysToMakeMBouquets {
         }
         return -1;
     }
+
+    // Optimal: binary search smallest day that yields at least m bouquets
+    static int minDaysOptimal(int[] bloomDay, int m, int k) {
+        if (bloomDay == null || m <= 0 || k <= 0 || (long) m * k > bloomDay.length) {
+            return -1;
+        }
+        int low = bloomDay[0], high = bloomDay[0];
+        for (int d : bloomDay) {
+            low = Math.min(low, d);
+            high = Math.max(high, d);
+        }
+        int ans = -1;
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+            if (canMake(bloomDay, mid, m, k)) {
+                ans = mid;
+                high = mid - 1;
+            } else {
+                low = mid + 1;
+            }
+        }
+        return ans;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(minDaysBrute(new int[]{1, 10, 3, 10, 2}, 3, 1));
+        System.out.println(minDaysOptimal(new int[]{1, 10, 3, 10, 2}, 3, 2));
+        System.out.println(minDaysOptimal(new int[]{7, 7, 7, 7, 12, 7, 7}, 2, 3));
+    }
 }
