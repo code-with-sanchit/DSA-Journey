@@ -42,4 +42,20 @@ class LCAInBinaryTree {
         while (i < p1.size() && i < p2.size() && p1.get(i) == p2.get(i)) i++;
         return p1.get(i - 1);
     }
+
+    // Optimal: single DFS returns p/q upward and split point as LCA
+    static Node lcaOptimal(Node root, int p, int q) {
+        if (root == null || root.val == p || root.val == q) return root;
+        Node left = lcaOptimal(root.left, p, q);
+        Node right = lcaOptimal(root.right, p, q);
+        if (left != null && right != null) return root;
+        return (left != null) ? left : right;
+    }
+
+    public static void main(String[] args) {
+        Node root = sampleTree();
+        System.out.println(lcaBrute(root, 4, 5).val);
+        System.out.println(lcaOptimal(root, 4, 7).val);
+        System.out.println(lcaOptimal(root, 2, 5).val);
+    }
 }
