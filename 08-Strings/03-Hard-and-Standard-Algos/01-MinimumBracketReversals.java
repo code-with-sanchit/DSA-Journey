@@ -27,4 +27,26 @@ class MinimumBracketReversals {
         }
         return (open + 1) / 2 + (close + 1) / 2;
     }
+
+    // Optimal: track unmatched open and close counts directly in O(1) space
+    static int minReversalsOptimal(String s) {
+        if (s == null || s.length() % 2 != 0) return -1;
+        int open = 0, close = 0;
+        for (int i = 0; i < s.length(); i++) {
+            if (s.charAt(i) == '(') {
+                open++;
+            } else if (open > 0) {
+                open--;
+            } else {
+                close++;
+            }
+        }
+        return (open + 1) / 2 + (close + 1) / 2;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(minReversalsBrute("}{{}}{{{".replace('{', '(').replace('}', ')')));
+        System.out.println(minReversalsOptimal("))(("));
+        System.out.println(minReversalsOptimal("(()"));
+    }
 }
