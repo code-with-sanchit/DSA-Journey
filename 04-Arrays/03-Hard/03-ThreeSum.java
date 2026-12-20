@@ -36,4 +36,26 @@ class ThreeSum {
         }
         return new ArrayList<>(set);
     }
+
+    // Better: fix i and find pairs with HashSet
+    static List<List<Integer>> threeSumBetter(int[] arr) {
+        if (arr == null || arr.length < 3) {
+            return new ArrayList<>();
+        }
+        Set<List<Integer>> res = new HashSet<>();
+        int n = arr.length;
+        for (int i = 0; i < n; i++) {
+            Set<Integer> seen = new HashSet<>();
+            for (int j = i + 1; j < n; j++) {
+                int third = -(arr[i] + arr[j]);
+                if (seen.contains(third)) {
+                    List<Integer> t = Arrays.asList(arr[i], arr[j], third);
+                    Collections.sort(t);
+                    res.add(t);
+                }
+                seen.add(arr[j]);
+            }
+        }
+        return new ArrayList<>(res);
+    }
 }
