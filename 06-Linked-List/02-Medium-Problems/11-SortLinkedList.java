@@ -54,4 +54,45 @@ class SortLinkedList {
         }
         return head;
     }
+
+    // Optimal: merge sort splitting at middle node
+    static Node findMid(Node head) {
+        Node slow = head, fast = head.next;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        return slow;
+    }
+
+    static Node merge(Node a, Node b) {
+        Node dummy = new Node(0);
+        Node tail = dummy;
+        while (a != null && b != null) {
+            if (a.data <= b.data) {
+                tail.next = a;
+                a = a.next;
+            } else {
+                tail.next = b;
+                b = b.next;
+            }
+            tail = tail.next;
+        }
+        tail.next = (a != null) ? a : b;
+        return dummy.next;
+    }
+
+    static Node sortOptimal(Node head) {
+        if (head == null || head.next == null) return head;
+        Node mid = findMid(head);
+        Node right = mid.next;
+        mid.next = null;
+        return merge(sortOptimal(head), sortOptimal(right));
+    }
+
+    public static void main(String[] args) {
+        System.out.println(toStr(sortBrute(fromArray(new int[]{4, 2, 1, 3}))));
+        System.out.println(toStr(sortOptimal(fromArray(new int[]{-1, 5, 3, 4, 0}))));
+        System.out.println(toStr(sortOptimal(null)));
+    }
 }
