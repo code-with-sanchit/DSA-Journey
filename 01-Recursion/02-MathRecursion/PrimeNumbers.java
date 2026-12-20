@@ -39,4 +39,23 @@ class PrimeNumbers {
         }
         return checkDivisor(n, 2);
     }
+
+    // Optimal: iterative loop up to sqrt(n)
+    static boolean isPrimeOptimal(int n) {
+        if (n <= 1) {
+            return false;
+        }
+        for (int i = 2; (long) i * i <= n; i++) {
+            if (n % i == 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("29 brute: " + isPrimeBrute(29));
+        System.out.println("15 rec: " + isPrimeRecursive(15));
+        System.out.println("97 opt: " + isPrimeOptimal(97));
+    }
 }
