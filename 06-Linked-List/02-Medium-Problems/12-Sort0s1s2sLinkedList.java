@@ -52,4 +52,26 @@ class Sort0s1s2sLinkedList {
         while (c2-- > 0) { cur.data = 2; cur = cur.next; }
         return head;
     }
+
+    // Optimal: single pass splitting nodes into zero, one, and two chains
+    static Node sortOptimal(Node head) {
+        if (head == null || head.next == null) return head;
+        Node zHead = new Node(-1), oHead = new Node(-1), tHead = new Node(-1);
+        Node z = zHead, o = oHead, t = tHead;
+        for (Node cur = head; cur != null; cur = cur.next) {
+            if (cur.data == 0) { z.next = cur; z = z.next; }
+            else if (cur.data == 1) { o.next = cur; o = o.next; }
+            else { t.next = cur; t = t.next; }
+        }
+        z.next = (oHead.next != null) ? oHead.next : tHead.next;
+        o.next = tHead.next;
+        t.next = null;
+        return zHead.next;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(toStr(sortBrute(fromArray(new int[]{1, 2, 0, 1, 2, 0}))));
+        System.out.println(toStr(sortOptimal(fromArray(new int[]{2, 2, 0, 1}))));
+        System.out.println(toStr(sortOptimal(fromArray(new int[]{2, 0}))));
+    }
 }
