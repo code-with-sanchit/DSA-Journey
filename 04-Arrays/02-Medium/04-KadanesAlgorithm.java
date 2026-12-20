@@ -28,4 +28,22 @@ class KadanesAlgorithm {
         }
         return best;
     }
+
+    // Better: reuse running sum for each starting index
+    static int maxSumBetter(int[] arr) {
+        if (arr == null || arr.length == 0) {
+            return 0;
+        }
+        int best = arr[0];
+        for (int i = 0; i < arr.length; i++) {
+            int sum = 0;
+            for (int j = i; j < arr.length; j++) {
+                sum += arr[j];
+                if (sum > best) {
+                    best = sum;
+                }
+            }
+        }
+        return best;
+    }
 }
