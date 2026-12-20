@@ -29,4 +29,25 @@ class LongestSubarraywithSumKPositives {
         }
         return best;
     }
+
+    // Better: earliest prefix sum index in HashMap
+    static int longestBetter(int[] arr, int k) {
+        if (arr == null || arr.length == 0) {
+            return 0;
+        }
+        Map<Long, Integer> firstIdx = new HashMap<>();
+        long sum = 0;
+        int best = 0;
+        for (int i = 0; i < arr.length; i++) {
+            sum += arr[i];
+            if (sum == k) {
+                best = i + 1;
+            }
+            if (firstIdx.containsKey(sum - k)) {
+                best = Math.max(best, i - firstIdx.get(sum - k));
+            }
+            firstIdx.putIfAbsent(sum, i);
+        }
+        return best;
+    }
 }
