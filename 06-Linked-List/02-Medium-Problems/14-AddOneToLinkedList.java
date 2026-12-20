@@ -66,4 +66,27 @@ class AddOneToLinkedList {
         }
         return reverse(head);
     }
+
+    // Optimal (single traversal via recursion): add carry on unwind without reversing
+    static int addCarry(Node node) {
+        if (node == null) return 1;
+        int carry = addCarry(node.next);
+        int sum = node.data + carry;
+        node.data = sum % 10;
+        return sum / 10;
+    }
+
+    static Node addOneRecursive(Node head) {
+        int carry = addCarry(head);
+        if (carry > 0) {
+            return new Node(carry, head);
+        }
+        return head;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(toStr(addOneIterative(fromArray(new int[]{1, 5, 9}))));
+        System.out.println(toStr(addOneRecursive(fromArray(new int[]{9, 9, 9}))));
+        System.out.println(toStr(addOneRecursive(fromArray(new int[]{0}))));
+    }
 }
