@@ -56,4 +56,52 @@ class RatInAMaze {
         dfsExplicit(maze, 0, 0, n, new boolean[n][n], new StringBuilder(), res);
         return res;
     }
+
+    // Optimal (cleaner): same backtracking using direction arrays
+    static void dfsDir(int[][] maze, int r, int c, int n, boolean[][] vis,
+                       StringBuilder path, List<String> res) {
+        if (r == n - 1 && c == n - 1) {
+            res.add(path.toString());
+            return;
+        }
+        int[] dr = {1, 0, 0, -1};
+        int[] dc = {0, -1, 1, 0};
+        char[] dir = {'D', 'L', 'R', 'U'};
+        vis[r][c] = true;
+        for (int k = 0; k < 4; k++) {
+            int nr = r + dr[k];
+            int nc = c + dc[k];
+            if (nr >= 0 && nc >= 0 && nr < n && nc < n && !vis[nr][nc] && maze[nr][nc] == 1) {
+                path.append(dir[k]);
+                dfsDir(maze, nr, nc, n, vis, path, res);
+                path.deleteCharAt(path.length() - 1);
+            }
+        }
+        vis[r][c] = false;
+    }
+
+    static List<String> findPathsClean(int[][] maze) {
+        List<String> res = new ArrayList<>();
+        if (maze == null || maze.length == 0 || maze[0][0] == 0) {
+            return res;
+        }
+        int n = maze.length;
+        if (maze[n - 1][n - 1] == 0) {
+            return res;
+        }
+        dfsDir(maze, 0, 0, n, new boolean[n][n], new StringBuilder(), res);
+        return res;
+    }
+
+    public static void main(String[] args) {
+        int[][] m1 = {
+            {1, 0, 0, 0},
+            {1, 1, 0, 1},
+            {1, 1, 0, 0},
+            {0, 1, 1, 1}
+        };
+        System.out.println("paths: " + findPaths(m1));
+        System.out.println("clean: " + findPathsClean(m1));
+        System.out.println("blocked: " + findPathsClean(new int[][]{{1, 0}, {0, 0}}));
+    }
 }
