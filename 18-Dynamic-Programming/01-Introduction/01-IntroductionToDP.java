@@ -30,4 +30,23 @@ class IntroductionToDP {
         Arrays.fill(dp, -1);
         return fibMemoHelper(n, dp);
     }
+
+    // Optimal: O(1) space bottom-up iteration
+    static int fibOptimal(int n) {
+        if (n < 0) return -1;
+        if (n <= 1) return n;
+        int prev2 = 0, prev1 = 1;
+        for (int i = 2; i <= n; i++) {
+            int cur = prev1 + prev2;
+            prev2 = prev1;
+            prev1 = cur;
+        }
+        return prev1;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(fibRec(6));
+        System.out.println(fibMemo(10));
+        System.out.println(fibOptimal(10));
+    }
 }
