@@ -39,4 +39,26 @@ class BinarySearch {
         }
         return searchRec(arr, 0, arr.length - 1, target);
     }
+
+    // Optimal: iterative binary search with O(1) space
+    static int searchOptimal(int[] arr, int target) {
+        if (arr == null || arr.length == 0) {
+            return -1;
+        }
+        int low = 0, high = arr.length - 1;
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+            if (arr[mid] == target) return mid;
+            if (arr[mid] < target) low = mid + 1;
+            else high = mid - 1;
+        }
+        return -1;
+    }
+
+    public static void main(String[] args) {
+        int[] a = {-1, 0, 3, 5, 9, 12};
+        System.out.println(searchBrute(a, 9));
+        System.out.println(searchBetter(a, 2));
+        System.out.println(searchOptimal(a, 12));
+    }
 }
