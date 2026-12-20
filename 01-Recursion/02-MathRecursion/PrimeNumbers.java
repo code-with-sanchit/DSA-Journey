@@ -21,4 +21,22 @@ class PrimeNumbers {
         }
         return true;
     }
+
+    // Better: recursive check up to sqrt(n)
+    static boolean checkDivisor(int n, int d) {
+        if ((long) d * d > n) {
+            return true;
+        }
+        if (n % d == 0) {
+            return false;
+        }
+        return checkDivisor(n, d + 1);
+    }
+
+    static boolean isPrimeRecursive(int n) {
+        if (n <= 1) {
+            return false;
+        }
+        return checkDivisor(n, 2);
+    }
 }
