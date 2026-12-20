@@ -34,4 +34,28 @@ class SmallestDivisor {
         }
         return -1;
     }
+
+    // Optimal: binary search smallest divisor meeting threshold
+    static int smallestDivisorOptimal(int[] arr, int threshold) {
+        if (arr == null || arr.length == 0 || threshold < arr.length) {
+            return -1;
+        }
+        int low = 1, high = maxVal(arr), ans = high;
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+            if (sumDiv(arr, mid) <= threshold) {
+                ans = mid;
+                high = mid - 1;
+            } else {
+                low = mid + 1;
+            }
+        }
+        return ans;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(smallestDivisorBrute(new int[]{1, 2, 5, 9}, 6));
+        System.out.println(smallestDivisorOptimal(new int[]{44, 22, 33, 11, 1}, 5));
+        System.out.println(smallestDivisorOptimal(new int[]{19}, 5));
+    }
 }
