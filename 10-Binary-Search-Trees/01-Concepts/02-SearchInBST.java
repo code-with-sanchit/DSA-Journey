@@ -27,4 +27,20 @@ class SearchInBST {
         if (r == null || r.val == target) return r;
         return (target < r.val) ? searchRec(r.left, target) : searchRec(r.right, target);
     }
+
+    // Optimal iterative BST search in O(1) space
+    static Node searchIter(Node root, int target) {
+        Node cur = root;
+        while (cur != null && cur.val != target) {
+            cur = (target < cur.val) ? cur.left : cur.right;
+        }
+        return cur;
+    }
+
+    public static void main(String[] args) {
+        Node r = sampleBST();
+        System.out.println(searchRec(r, 6).val);
+        System.out.println(searchIter(r, 14).val);
+        System.out.println(searchIter(r, 99));
+    }
 }
