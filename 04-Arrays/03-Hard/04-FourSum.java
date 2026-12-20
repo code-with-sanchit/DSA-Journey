@@ -63,4 +63,44 @@ class FourSum {
         }
         return new ArrayList<>(set);
     }
+
+    // Optimal: sort and run two pointers while skipping duplicate indices
+    static List<List<Integer>> fourSumOptimal(int[] arr, int target) {
+        List<List<Integer>> res = new ArrayList<>();
+        if (arr == null || arr.length < 4) {
+            return res;
+        }
+        int[] a = Arrays.copyOf(arr, arr.length);
+        Arrays.sort(a);
+        int n = a.length;
+        for (int i = 0; i < n - 3; i++) {
+            if (i > 0 && a[i] == a[i - 1]) continue;
+            for (int j = i + 1; j < n - 2; j++) {
+                if (j > i + 1 && a[j] == a[j - 1]) continue;
+                int l = j + 1, r = n - 1;
+                while (l < r) {
+                    long sum = (long) a[i] + a[j] + a[l] + a[r];
+                    if (sum == target) {
+                        res.add(Arrays.asList(a[i], a[j], a[l], a[r]));
+                        l++;
+                        r--;
+                        while (l < r && a[l] == a[l - 1]) l++;
+                        while (l < r && a[r] == a[r + 1]) r--;
+                    } else if (sum < target) {
+                        l++;
+                    } else {
+                        r--;
+                    }
+                }
+            }
+        }
+        return res;
+    }
+
+    public static void main(String[] args) {
+        int[] a = {1, 0, -1, 0, -2, 2};
+        System.out.println("brute: " + fourSumBrute(a, 0));
+        System.out.println("better: " + fourSumBetter(a, 0));
+        System.out.println("optimal: " + fourSumOptimal(new int[]{2, 2, 2, 2, 2}, 8));
+    }
 }
