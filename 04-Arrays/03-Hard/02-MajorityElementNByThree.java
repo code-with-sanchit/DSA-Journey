@@ -56,4 +56,44 @@ class MajorityElementNByThree {
         }
         return res;
     }
+
+    // Optimal: at most two elements can appear more than n/3 times
+    static List<Integer> majorityOptimal(int[] arr) {
+        List<Integer> res = new ArrayList<>();
+        if (arr == null || arr.length == 0) {
+            return res;
+        }
+        int c1 = 0, c2 = 0, cnt1 = 0, cnt2 = 0;
+        for (int num : arr) {
+            if (cnt1 == 0 && (cnt2 == 0 || num != c2)) {
+                c1 = num;
+                cnt1 = 1;
+            } else if (cnt2 == 0 && num != c1) {
+                c2 = num;
+                cnt2 = 1;
+            } else if (num == c1) {
+                cnt1++;
+            } else if (num == c2) {
+                cnt2++;
+            } else {
+                cnt1--;
+                cnt2--;
+            }
+        }
+        int f1 = 0, f2 = 0;
+        for (int num : arr) {
+            if (num == c1) f1++;
+            else if (num == c2) f2++;
+        }
+        int need = arr.length / 3;
+        if (f1 > need) res.add(c1);
+        if (c2 != c1 && f2 > need) res.add(c2);
+        return res;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(majorityBrute(new int[]{3, 2, 3}));
+        System.out.println(majorityBetter(new int[]{1, 2}));
+        System.out.println(majorityOptimal(new int[]{1, 1, 1, 3, 3, 2, 2, 2}));
+    }
 }
