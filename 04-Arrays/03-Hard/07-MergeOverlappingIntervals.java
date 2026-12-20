@@ -42,4 +42,33 @@ class MergeOverlappingIntervals {
         }
         return res.toArray(new int[0][]);
     }
+
+    // Optimal: single pass after sorting comparing against the last merged interval
+    static int[][] mergeOptimal(int[][] intervals) {
+        if (intervals == null || intervals.length == 0) {
+            return new int[0][0];
+        }
+        int[][] copy = new int[intervals.length][2];
+        for (int i = 0; i < intervals.length; i++) {
+            copy[i] = new int[]{intervals[i][0], intervals[i][1]};
+        }
+        Arrays.sort(copy, Comparator.comparingInt((int[] a) -> a[0]).thenComparingInt(a -> a[1]));
+        List<int[]> res = new ArrayList<>();
+        for (int[] iv : copy) {
+            if (res.isEmpty() || iv[0] > res.get(res.size() - 1)[1]) {
+                res.add(new int[]{iv[0], iv[1]});
+            } else {
+                int[] last = res.get(res.size() - 1);
+                last[1] = Math.max(last[1], iv[1]);
+            }
+        }
+        return res.toArray(new int[0][]);
+    }
+
+    public static void main(String[] args) {
+        int[][] a = {{1, 3}, {2, 6}, {8, 10}, {15, 18}};
+        System.out.println(Arrays.deepToString(mergeBrute(a)));
+        System.out.println(Arrays.deepToString(mergeOptimal(new int[][]{{1, 4}, {4, 5}})));
+        System.out.println(Arrays.deepToString(mergeOptimal(new int[0][0])));
+    }
 }
