@@ -22,4 +22,27 @@ class StockBuyAndSell {
         }
         return best;
     }
+
+    // Optimal: track minimum price seen before current day
+    static int maxProfitOptimal(int[] prices) {
+        if (prices == null || prices.length < 2) {
+            return 0;
+        }
+        int minPrice = prices[0];
+        int best = 0;
+        for (int i = 1; i < prices.length; i++) {
+            if (prices[i] < minPrice) {
+                minPrice = prices[i];
+            } else {
+                best = Math.max(best, prices[i] - minPrice);
+            }
+        }
+        return best;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(maxProfitBrute(new int[]{7, 1, 5, 3, 6, 4}));
+        System.out.println(maxProfitOptimal(new int[]{7, 6, 4, 3, 1}));
+        System.out.println(maxProfitOptimal(new int[]{2, 4, 1, 7}));
+    }
 }
