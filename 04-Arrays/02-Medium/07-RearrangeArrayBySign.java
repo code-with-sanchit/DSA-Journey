@@ -35,4 +35,37 @@ class RearrangeArrayBySign {
         while (n < neg.size()) res[i++] = neg.get(n++);
         return res;
     }
+
+    // Optimal (equal counts): fill even indices with positives and odd with negatives in one pass
+    static int[] rearrangeOptimal(int[] arr) {
+        if (arr == null || arr.length == 0) {
+            return new int[0];
+        }
+        int posCount = 0;
+        for (int num : arr) {
+            if (num >= 0) posCount++;
+        }
+        if (posCount * 2 != arr.length) {
+            return rearrangeBrute(arr);
+        }
+        int[] res = new int[arr.length];
+        int posIdx = 0;
+        int negIdx = 1;
+        for (int num : arr) {
+            if (num >= 0) {
+                res[posIdx] = num;
+                posIdx += 2;
+            } else {
+                res[negIdx] = num;
+                negIdx += 2;
+            }
+        }
+        return res;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(Arrays.toString(rearrangeBrute(new int[]{3, 1, -2, -5, 2, -4})));
+        System.out.println(Arrays.toString(rearrangeOptimal(new int[]{-1, 1})));
+        System.out.println(Arrays.toString(rearrangeOptimal(new int[]{1, 2, -4, -5, 3, 4})));
+    }
 }
