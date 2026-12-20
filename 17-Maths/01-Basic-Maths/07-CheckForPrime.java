@@ -15,4 +15,17 @@ class CheckForPrime {
         for (int i = 2; i < n; i++) if (n % i == 0) return false;
         return true;
     }
+
+    // Optimal: stop once i * i exceeds n
+    static boolean isPrimeOptimal(int n) {
+        if (n <= 1) return false;
+        for (int i = 2; (long) i * i <= n; i++) if (n % i == 0) return false;
+        return true;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isPrimeBrute(17));
+        System.out.println(isPrimeOptimal(25));
+        System.out.println(isPrimeOptimal(1));
+    }
 }
