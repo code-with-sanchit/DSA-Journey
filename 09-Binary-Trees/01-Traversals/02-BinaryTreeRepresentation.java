@@ -30,4 +30,35 @@ class BinaryTreeRepresentation {
         if (arr == null || i >= arr.length || arr[i] == -1) return null;
         return new Node(arr[i], buildRec(arr, 2 * i + 1), buildRec(arr, 2 * i + 2));
     }
+
+    // Optimal (queue-based level construction)
+    static Node buildQueue(int[] arr) {
+        if (arr == null || arr.length == 0 || arr[0] == -1) return null;
+        Node root = new Node(arr[0]);
+        Queue<Node> q = new LinkedList<>();
+        q.offer(root);
+        int i = 1;
+        while (!q.isEmpty() && i < arr.length) {
+            Node cur = q.poll();
+            if (i < arr.length && arr[i] != -1) {
+                cur.left = new Node(arr[i]);
+                q.offer(cur.left);
+            }
+            i++;
+            if (i < arr.length && arr[i] != -1) {
+                cur.right = new Node(arr[i]);
+                q.offer(cur.right);
+            }
+            i++;
+        }
+        return root;
+    }
+
+    public static void main(String[] args) {
+        Node r1 = buildRec(new int[]{1, 2, 3, 4, 5}, 0);
+        Node r2 = buildQueue(new int[]{10, 20, 30, -1, 50});
+        System.out.println(r1.val + " " + r1.left.right.val);
+        System.out.println(r2.val + " " + r2.left.right.val);
+        System.out.println(buildQueue(new int[0]));
+    }
 }
