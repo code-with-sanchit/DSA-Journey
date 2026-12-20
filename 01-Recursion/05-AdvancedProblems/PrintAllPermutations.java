@@ -37,4 +37,43 @@ class PrintAllPermutations {
         permVisitedHelper(arr, new boolean[arr.length], new ArrayList<>(), res);
         return res;
     }
+
+    // Optimal: swap elements in place during backtracking
+    static void swap(int[] arr, int i, int j) {
+        int temp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = temp;
+    }
+
+    static void permSwapHelper(int[] arr, int idx, List<List<Integer>> res) {
+        if (idx == arr.length) {
+            List<Integer> cur = new ArrayList<>();
+            for (int num : arr) {
+                cur.add(num);
+            }
+            res.add(cur);
+            return;
+        }
+        for (int i = idx; i < arr.length; i++) {
+            swap(arr, idx, i);
+            permSwapHelper(arr, idx + 1, res);
+            swap(arr, idx, i);
+        }
+    }
+
+    static List<List<Integer>> permutationsOptimal(int[] arr) {
+        List<List<Integer>> res = new ArrayList<>();
+        if (arr == null || arr.length == 0) {
+            return res;
+        }
+        permSwapHelper(arr, 0, res);
+        return res;
+    }
+
+    public static void main(String[] args) {
+        int[] arr = {1, 2, 3};
+        System.out.println("visited: " + permutationsWithVisited(arr));
+        System.out.println("swap: " + permutationsOptimal(arr));
+        System.out.println("empty: " + permutationsOptimal(new int[0]));
+    }
 }
