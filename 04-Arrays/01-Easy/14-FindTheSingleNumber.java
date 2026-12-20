@@ -30,4 +30,21 @@ class FindTheSingleNumber {
         }
         return -1;
     }
+
+    // Better: use HashMap to count occurrences
+    static int singleBetter(int[] arr) {
+        if (arr == null || arr.length == 0) {
+            return -1;
+        }
+        Map<Integer, Integer> freq = new HashMap<>();
+        for (int val : arr) {
+            freq.put(val, freq.getOrDefault(val, 0) + 1);
+        }
+        for (int val : arr) {
+            if (freq.get(val) == 1) {
+                return val;
+            }
+        }
+        return -1;
+    }
 }
