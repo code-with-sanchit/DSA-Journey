@@ -41,4 +41,40 @@ class RightRotateArrayByD {
         }
         System.arraycopy(temp, 0, arr, 0, d);
     }
+
+    // Optimal: reverse [n-d..n-1], [0..n-d-1], then whole array
+    static void reverse(int[] arr, int l, int r) {
+        while (l < r) {
+            int t = arr[l];
+            arr[l] = arr[r];
+            arr[r] = t;
+            l++;
+            r--;
+        }
+    }
+
+    static void rotateOptimal(int[] arr, int d) {
+        if (arr == null || arr.length <= 1) {
+            return;
+        }
+        int n = arr.length;
+        d = ((d % n) + n) % n;
+        reverse(arr, n - d, n - 1);
+        reverse(arr, 0, n - d - 1);
+        reverse(arr, 0, n - 1);
+    }
+
+    public static void main(String[] args) {
+        int[] a = {1, 2, 3, 4, 5, 6, 7};
+        rotateBrute(a, 2);
+        System.out.println(Arrays.toString(a));
+
+        int[] b = {1, 2, 3, 4, 5, 6, 7};
+        rotateBetter(b, 3);
+        System.out.println(Arrays.toString(b));
+
+        int[] c = {1, 2, 3, 4, 5, 6, 7};
+        rotateOptimal(c, 10);
+        System.out.println(Arrays.toString(c));
+    }
 }
