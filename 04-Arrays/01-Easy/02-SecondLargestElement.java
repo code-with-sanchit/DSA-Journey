@@ -26,4 +26,26 @@ class SecondLargestElement {
         }
         return -1;
     }
+
+    // Better: find max in first pass and second largest in second pass
+    static int secondLargestBetter(int[] arr) {
+        if (arr == null || arr.length < 2) {
+            return -1;
+        }
+        int largest = arr[0];
+        for (int num : arr) {
+            if (num > largest) {
+                largest = num;
+            }
+        }
+        boolean found = false;
+        int second = Integer.MIN_VALUE;
+        for (int num : arr) {
+            if (num < largest && (!found || num > second)) {
+                second = num;
+                found = true;
+            }
+        }
+        return found ? second : -1;
+    }
 }
