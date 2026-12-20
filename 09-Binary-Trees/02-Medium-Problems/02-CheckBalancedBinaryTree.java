@@ -33,4 +33,25 @@ class CheckBalancedBinaryTree {
         int lh = height(r.left), rh = height(r.right);
         return Math.abs(lh - rh) <= 1 && isBalancedBrute(r.left) && isBalancedBrute(r.right);
     }
+
+    // Optimal: return -1 as soon as any subtree is unbalanced
+    static int checkHeight(Node r) {
+        if (r == null) return 0;
+        int lh = checkHeight(r.left);
+        if (lh == -1) return -1;
+        int rh = checkHeight(r.right);
+        if (rh == -1 || Math.abs(lh - rh) > 1) return -1;
+        return 1 + Math.max(lh, rh);
+    }
+
+    static boolean isBalancedOptimal(Node r) {
+        return checkHeight(r) != -1;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isBalancedBrute(sampleTree()));
+        Node skewed = new Node(1, new Node(2, new Node(3), null), null);
+        System.out.println(isBalancedOptimal(skewed));
+        System.out.println(isBalancedOptimal(null));
+    }
 }
