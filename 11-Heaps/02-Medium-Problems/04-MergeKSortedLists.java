@@ -41,4 +41,31 @@ class MergeKSortedLists {
         for (int v : vals) { tail.next = new Node(v); tail = tail.next; }
         return dummy.next;
     }
+
+    // Optimal: min-heap always yields smallest current list head
+    static Node mergeOptimal(Node[] lists) {
+        if (lists == null || lists.length == 0) return null;
+        PriorityQueue<Node> pq = new PriorityQueue<>(Comparator.comparingInt(n -> n.val));
+        for (Node h : lists) {
+            if (h != null) pq.offer(h);
+        }
+        Node dummy = new Node(0), tail = dummy;
+        while (!pq.isEmpty()) {
+            Node cur = pq.poll();
+            tail.next = cur;
+            tail = cur;
+            if (cur.next != null) pq.offer(cur.next);
+        }
+        return dummy.next;
+    }
+
+    public static void main(String[] args) {
+        Node[] a = {
+            new Node(1, new Node(4, new Node(5))),
+            new Node(1, new Node(3, new Node(4))),
+            new Node(2, new Node(6))
+        };
+        System.out.println(toStr(mergeBrute(a)));
+        System.out.println(toStr(mergeOptimal(a)));
+    }
 }
