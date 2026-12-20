@@ -54,4 +54,28 @@ class CheckSubsequenceWithSumK {
         byte[][] dp = new byte[arr.length][k + 1];
         return existsMemo(arr, 0, k, dp);
     }
+
+    // Optimal: 1D boolean subset sum DP
+    static boolean checkOptimal(int[] arr, int k) {
+        if (arr == null || k < 0) {
+            return false;
+        }
+        boolean[] dp = new boolean[k + 1];
+        dp[0] = true;
+        for (int num : arr) {
+            for (int t = k; t >= num; t--) {
+                if (dp[t - num]) {
+                    dp[t] = true;
+                }
+            }
+        }
+        return dp[k];
+    }
+
+    public static void main(String[] args) {
+        int[] a = {4, 2, 5, 6, 7};
+        System.out.println("brute 11: " + checkBrute(a, 11));
+        System.out.println("better 3: " + checkBetter(a, 3));
+        System.out.println("optimal 14: " + checkOptimal(a, 14));
+    }
 }
