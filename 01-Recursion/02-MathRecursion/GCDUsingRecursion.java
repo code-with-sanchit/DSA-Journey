@@ -22,4 +22,15 @@ class GCDUsingRecursion {
         }
         return 1;
     }
+
+    // Better: recursive Euclidean algorithm
+    static int gcdRecursive(int a, int b) {
+        if (a < 0 || b < 0) {
+            return -1;
+        }
+        if (b == 0) {
+            return a;
+        }
+        return gcdRecursive(b, a % b);
+    }
 }
