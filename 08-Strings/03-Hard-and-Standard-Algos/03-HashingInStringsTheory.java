@@ -20,4 +20,35 @@ class HashingInStringsTheory {
         }
         return true;
     }
+
+    // Optimal: prefix polynomial hash gives O(1) substring hash
+    static long[] buildPrefixHash(String s) {
+        int n = s.length();
+        long[] h = new long[n + 1];
+        for (int i = 0; i < n; i++) {
+            h[i + 1] = (h[i] * BASE + (s.charAt(i) - 'a' + 1)) % MOD;
+        }
+        return h;
+    }
+
+    static long[] buildPowers(int n) {
+        long[] p = new long[n + 1];
+        p[0] = 1;
+        for (int i = 1; i <= n; i++) p[i] = (p[i - 1] * BASE) % MOD;
+        return p;
+    }
+
+    static long subHash(long[] h, long[] p, int l, int r) {
+        long val = (h[r + 1] - h[l] * p[r - l + 1]) % MOD;
+        return (val + MOD) % MOD;
+    }
+
+    public static void main(String[] args) {
+        String s = "abacabac";
+        long[] h = buildPrefixHash(s);
+        long[] p = buildPowers(s.length());
+        System.out.println(equalBrute(s, 0, 3, 4, 7));
+        System.out.println(subHash(h, p, 0, 3) == subHash(h, p, 4, 7));
+        System.out.println(subHash(h, p, 0, 2) == subHash(h, p, 1, 3));
+    }
 }
