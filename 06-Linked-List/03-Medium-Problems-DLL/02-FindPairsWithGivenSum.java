@@ -57,4 +57,34 @@ class FindPairsWithGivenSum {
         }
         return res;
     }
+
+    // Optimal: two pointers walk inward from head and tail
+    static List<int[]> pairsOptimal(DNode head, int target) {
+        List<int[]> res = new ArrayList<>();
+        if (head == null || head.next == null) return res;
+        DNode left = head, right = head;
+        while (right.next != null) right = right.next;
+        while (left != right && right.next != left) {
+            int sum = left.data + right.data;
+            if (sum == target) {
+                res.add(new int[]{left.data, right.data});
+                left = left.next;
+                right = right.prev;
+            } else if (sum < target) {
+                left = left.next;
+            } else {
+                right = right.prev;
+            }
+        }
+        return res;
+    }
+
+    public static void main(String[] args) {
+        DNode h = fromArray(new int[]{1, 2, 3, 4, 9});
+        for (int[] p : pairsBrute(h, 5)) System.out.print(Arrays.toString(p) + " ");
+        System.out.println();
+        for (int[] p : pairsOptimal(h, 5)) System.out.print(Arrays.toString(p) + " ");
+        System.out.println();
+        System.out.println(pairsOptimal(fromArray(new int[]{1, 2}), 10).size());
+    }
 }
