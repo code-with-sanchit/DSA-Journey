@@ -29,4 +29,33 @@ class KMPAlgorithmLPSArray {
         }
         return lps;
     }
+
+    // Optimal KMP search never moves text pointer i backwards
+    static List<Integer> kmpSearch(String text, String pat) {
+        List<Integer> res = new ArrayList<>();
+        if (text == null || pat == null || pat.isEmpty() || pat.length() > text.length()) return res;
+        int[] lps = buildLPS(pat);
+        int i = 0, j = 0;
+        while (i < text.length()) {
+            if (text.charAt(i) == pat.charAt(j)) {
+                i++;
+                j++;
+                if (j == pat.length()) {
+                    res.add(i - j);
+                    j = lps[j - 1];
+                }
+            } else if (j > 0) {
+                j = lps[j - 1];
+            } else {
+                i++;
+            }
+        }
+        return res;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(Arrays.toString(buildLPS("ababcabab")));
+        System.out.println(kmpSearch("abxabcabcaby", "abcaby"));
+        System.out.println(kmpSearch("aaaaa", "aa"));
+    }
 }
