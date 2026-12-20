@@ -17,4 +17,28 @@ class SortKSortedArray {
         if (arr == null || arr.length <= 1) return;
         Arrays.sort(arr);
     }
+
+    // Optimal: sliding min-heap of size k + 1
+    static void sortKSorted(int[] arr, int k) {
+        if (arr == null || arr.length <= 1 || k <= 0) return;
+        PriorityQueue<Integer> minH = new PriorityQueue<>();
+        int idx = 0;
+        for (int num : arr) {
+            minH.offer(num);
+            if (minH.size() > k) {
+                arr[idx++] = minH.poll();
+            }
+        }
+        while (!minH.isEmpty()) arr[idx++] = minH.poll();
+    }
+
+    public static void main(String[] args) {
+        int[] a = {6, 5, 3, 2, 8, 10, 9};
+        sortKSorted(a, 3);
+        System.out.println(Arrays.toString(a));
+
+        int[] b = {10, 9, 8, 7, 4, 70, 60, 50};
+        sortKSorted(b, 4);
+        System.out.println(Arrays.toString(b));
+    }
 }
