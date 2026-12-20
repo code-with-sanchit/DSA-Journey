@@ -27,4 +27,37 @@ class Candy {
         }
         return total;
     }
+
+    // Optimal O(1) space: sum ascending and descending slopes directly
+    static int candyOptimal(int[] ratings) {
+        if (ratings == null || ratings.length == 0) return 0;
+        int n = ratings.length, sum = 1, i = 1;
+        while (i < n) {
+            if (ratings[i] == ratings[i - 1]) {
+                sum += 1;
+                i++;
+                continue;
+            }
+            int peak = 1;
+            while (i < n && ratings[i] > ratings[i - 1]) {
+                peak++;
+                sum += peak;
+                i++;
+            }
+            int down = 1;
+            while (i < n && ratings[i] < ratings[i - 1]) {
+                sum += down;
+                down++;
+                i++;
+            }
+            if (down > peak) sum += (down - peak);
+        }
+        return sum;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(candyBetter(new int[]{1, 0, 2}));
+        System.out.println(candyOptimal(new int[]{1, 2, 2}));
+        System.out.println(candyOptimal(new int[]{0, 2, 4, 3, 2, 1, 1, 3, 5, 6, 4, 0, 0}));
+    }
 }
