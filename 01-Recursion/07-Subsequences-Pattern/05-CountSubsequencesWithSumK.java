@@ -53,4 +53,26 @@ class CountSubsequencesWithSumK {
         }
         return memo(arr, 0, k, dp);
     }
+
+    // Optimal: 1D bottom-up DP array
+    static int countOptimal(int[] arr, int k) {
+        if (arr == null || arr.length == 0 || k < 0) {
+            return 0;
+        }
+        int[] dp = new int[k + 1];
+        dp[0] = 1;
+        for (int num : arr) {
+            for (int t = k; t >= num; t--) {
+                dp[t] += dp[t - num];
+            }
+        }
+        return dp[k];
+    }
+
+    public static void main(String[] args) {
+        int[] a = {1, 2, 3, 3};
+        System.out.println("brute: " + countBrute(a, 6));
+        System.out.println("better: " + countBetter(a, 6));
+        System.out.println("optimal: " + countOptimal(new int[]{0, 0, 1}, 1));
+    }
 }
