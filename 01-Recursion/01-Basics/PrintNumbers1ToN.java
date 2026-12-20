@@ -16,4 +16,21 @@ class PrintNumbers1ToN {
         }
         System.out.println();
     }
+
+    // Optimal: recurse first then print on the way back
+    static void printRecursive(int n) {
+        if (n <= 0) {
+            return;
+        }
+        printRecursive(n - 1);
+        System.out.print(n + " ");
+    }
+
+    public static void main(String[] args) {
+        printLoop(5);
+        printRecursive(5);
+        System.out.println();
+        printRecursive(1);
+        System.out.println();
+    }
 }
