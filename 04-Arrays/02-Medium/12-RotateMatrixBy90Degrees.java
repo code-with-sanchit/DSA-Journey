@@ -25,4 +25,41 @@ class RotateMatrixBy90Degrees {
         }
         return res;
     }
+
+    // Optimal: transpose across main diagonal, then reverse every row
+    static void rotateOptimal(int[][] mat) {
+        if (mat == null || mat.length == 0) {
+            return;
+        }
+        int n = mat.length;
+        for (int i = 0; i < n; i++) {
+            for (int j = i + 1; j < n; j++) {
+                int t = mat[i][j];
+                mat[i][j] = mat[j][i];
+                mat[j][i] = t;
+            }
+        }
+        for (int i = 0; i < n; i++) {
+            int l = 0, r = n - 1;
+            while (l < r) {
+                int t = mat[i][l];
+                mat[i][l] = mat[i][r];
+                mat[i][r] = t;
+                l++;
+                r--;
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        int[][] m1 = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+        System.out.println(Arrays.deepToString(rotateBrute(m1)));
+
+        rotateOptimal(m1);
+        System.out.println(Arrays.deepToString(m1));
+
+        int[][] m2 = {{5, 1}, {2, 4}};
+        rotateOptimal(m2);
+        System.out.println(Arrays.deepToString(m2));
+    }
 }
