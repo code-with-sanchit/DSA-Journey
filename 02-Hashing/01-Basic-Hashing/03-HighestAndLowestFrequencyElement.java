@@ -45,4 +45,37 @@ class HighestAndLowestFrequencyElement {
         }
         return new int[]{maxEle, minEle};
     }
+
+    // Optimal: frequency map then one pass over entries
+    static int[] highLowOptimal(int[] arr) {
+        if (arr == null || arr.length == 0) {
+            return new int[]{-1, -1};
+        }
+        Map<Integer, Integer> freq = new HashMap<>();
+        for (int num : arr) {
+            freq.put(num, freq.getOrDefault(num, 0) + 1);
+        }
+        int maxFreq = 0, minFreq = arr.length + 1;
+        int maxEle = arr[0], minEle = arr[0];
+        for (Map.Entry<Integer, Integer> e : freq.entrySet()) {
+            int val = e.getKey();
+            int f = e.getValue();
+            if (f > maxFreq) {
+                maxFreq = f;
+                maxEle = val;
+            }
+            if (f < minFreq) {
+                minFreq = f;
+                minEle = val;
+            }
+        }
+        return new int[]{maxEle, minEle};
+    }
+
+    public static void main(String[] args) {
+        int[] a1 = {10, 5, 10, 15, 10, 5};
+        System.out.println("brute: " + Arrays.toString(highLowBrute(a1)));
+        System.out.println("optimal: " + Arrays.toString(highLowOptimal(a1)));
+        System.out.println("empty: " + Arrays.toString(highLowOptimal(new int[0])));
+    }
 }
