@@ -38,4 +38,27 @@ class CharacterHashing {
         }
         return map;
     }
+
+    // Optimal (ASCII): fixed 256 array gives direct O(1) lookup
+    static int[] buildAsciiFreq(String s) {
+        int[] freq = new int[256];
+        if (s == null) {
+            return freq;
+        }
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c < 256) {
+                freq[c]++;
+            }
+        }
+        return freq;
+    }
+
+    public static void main(String[] args) {
+        String s = "abracadabra";
+        System.out.println("brute a: " + countCharBrute(s, 'a'));
+        System.out.println("map r: " + buildCharMap(s).getOrDefault('r', 0));
+        int[] ascii = buildAsciiFreq(s);
+        System.out.println("ascii b: " + ascii['b']);
+    }
 }
