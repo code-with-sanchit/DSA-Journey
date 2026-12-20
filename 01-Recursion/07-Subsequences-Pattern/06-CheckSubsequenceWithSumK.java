@@ -29,4 +29,29 @@ class CheckSubsequenceWithSumK {
         }
         return existsRec(arr, 0, k);
     }
+
+    // Better: memoized recursion (0 unknown, 1 false, 2 true)
+    static boolean existsMemo(int[] arr, int idx, int target, byte[][] dp) {
+        if (target == 0) {
+            return true;
+        }
+        if (idx == arr.length || target < 0) {
+            return false;
+        }
+        if (dp[idx][target] != 0) {
+            return dp[idx][target] == 2;
+        }
+        boolean found = existsMemo(arr, idx + 1, target - arr[idx], dp)
+                || existsMemo(arr, idx + 1, target, dp);
+        dp[idx][target] = (byte) (found ? 2 : 1);
+        return found;
+    }
+
+    static boolean checkBetter(int[] arr, int k) {
+        if (arr == null || k < 0) {
+            return false;
+        }
+        byte[][] dp = new byte[arr.length][k + 1];
+        return existsMemo(arr, 0, k, dp);
+    }
 }
