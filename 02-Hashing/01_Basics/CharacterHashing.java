@@ -25,4 +25,17 @@ class CharacterHashing {
         }
         return cnt;
     }
+
+    // Better: HashMap works for any Unicode character
+    static Map<Character, Integer> buildCharMap(String s) {
+        Map<Character, Integer> map = new HashMap<>();
+        if (s == null) {
+            return map;
+        }
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            map.put(c, map.getOrDefault(c, 0) + 1);
+        }
+        return map;
+    }
 }
