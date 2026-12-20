@@ -57,4 +57,43 @@ class MinimizeMaxDistanceToGasStations {
         }
         return pq.peek()[0];
     }
+
+    // Optimal: binary search floating-point gap size to precision 1e-6
+    static int stationsNeeded(int[] stations, double maxGap) {
+        int cnt = 0;
+        for (int i = 0; i < stations.length - 1; i++) {
+            double diff = stations[i + 1] - stations[i];
+            int inBetween = (int) (diff / maxGap);
+            if (inBetween * maxGap == diff) {
+                inBetween--;
+            }
+            cnt += inBetween;
+        }
+        return cnt;
+    }
+
+    static double minMaxDistOptimal(int[] stations, int k) {
+        if (stations == null || stations.length < 2 || k < 0) {
+            return -1;
+        }
+        double low = 0, high = 0;
+        for (int i = 0; i < stations.length - 1; i++) {
+            high = Math.max(high, stations[i + 1] - stations[i]);
+        }
+        while (high - low > 1e-6) {
+            double mid = low + (high - low) / 2.0;
+            if (stationsNeeded(stations, mid) <= k) {
+                high = mid;
+            } else {
+                low = mid;
+            }
+        }
+        return high;
+    }
+
+    public static void main(String[] args) {
+        System.out.printf("%.4f%n", minMaxDistBrute(new int[]{1, 2, 3, 4, 5}, 4));
+        System.out.printf("%.4f%n", minMaxDistBetter(new int[]{1, 13, 17, 23}, 5));
+        System.out.printf("%.4f%n", minMaxDistOptimal(new int[]{1, 13, 17, 23}, 5));
+    }
 }
