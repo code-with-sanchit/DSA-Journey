@@ -28,4 +28,32 @@ class SubarraysWithKDifferentIntegers {
         }
         return total;
     }
+
+    // Optimal: atMost(k) - atMost(k - 1)
+    static int atMost(int[] nums, int k) {
+        if (k <= 0) return 0;
+        Map<Integer, Integer> freq = new HashMap<>();
+        int left = 0, total = 0;
+        for (int right = 0; right < nums.length; right++) {
+            freq.put(nums[right], freq.getOrDefault(nums[right], 0) + 1);
+            while (freq.size() > k) {
+                int lv = nums[left++];
+                int cnt = freq.get(lv) - 1;
+                if (cnt == 0) freq.remove(lv);
+                else freq.put(lv, cnt);
+            }
+            total += (right - left + 1);
+        }
+        return total;
+    }
+
+    static int countOptimal(int[] nums, int k) {
+        if (nums == null || nums.length == 0 || k <= 0) return 0;
+        return atMost(nums, k) - atMost(nums, k - 1);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(countBrute(new int[]{1, 2, 1, 2, 3}, 2));
+        System.out.println(countOptimal(new int[]{1, 2, 1, 3, 4}, 3));
+    }
 }
