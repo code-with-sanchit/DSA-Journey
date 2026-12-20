@@ -38,4 +38,25 @@ class RightAndLeftView {
         rightDfs(root, 0, res);
         return res;
     }
+
+    // Left view: visit left child before right child
+    static void leftDfs(Node r, int depth, List<Integer> res) {
+        if (r == null) return;
+        if (depth == res.size()) res.add(r.val);
+        leftDfs(r.left, depth + 1, res);
+        leftDfs(r.right, depth + 1, res);
+    }
+
+    static List<Integer> leftView(Node root) {
+        List<Integer> res = new ArrayList<>();
+        leftDfs(root, 0, res);
+        return res;
+    }
+
+    public static void main(String[] args) {
+        Node t = new Node(1, new Node(2, null, new Node(5)), new Node(3, null, new Node(4)));
+        System.out.println("right: " + rightView(t));
+        System.out.println("left: " + leftView(t));
+        System.out.println("empty: " + rightView(null));
+    }
 }
