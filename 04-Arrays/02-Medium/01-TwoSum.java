@@ -28,4 +28,30 @@ class TwoSum {
         }
         return new int[]{-1, -1};
     }
+
+    // Better: sort (value, index) pairs and scan with two pointers
+    static int[] twoSumBetter(int[] arr, int target) {
+        if (arr == null || arr.length < 2) {
+            return new int[]{-1, -1};
+        }
+        int n = arr.length;
+        int[][] pairs = new int[n][2];
+        for (int i = 0; i < n; i++) {
+            pairs[i][0] = arr[i];
+            pairs[i][1] = i;
+        }
+        Arrays.sort(pairs, Comparator.comparingInt(p -> p[0]));
+        int l = 0, r = n - 1;
+        while (l < r) {
+            int sum = pairs[l][0] + pairs[r][0];
+            if (sum == target) {
+                return new int[]{pairs[l][1], pairs[r][1]};
+            } else if (sum < target) {
+                l++;
+            } else {
+                r--;
+            }
+        }
+        return new int[]{-1, -1};
+    }
 }
