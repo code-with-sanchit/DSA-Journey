@@ -25,4 +25,18 @@ class HashingTheory {
         }
         return cnt;
     }
+
+    // Better: direct frequency array when keys stay in [0..maxVal]
+    static int[] buildArrayHash(int[] arr, int maxVal) {
+        if (arr == null || maxVal < 0) {
+            return new int[0];
+        }
+        int[] freq = new int[maxVal + 1];
+        for (int num : arr) {
+            if (num >= 0 && num <= maxVal) {
+                freq[num]++;
+            }
+        }
+        return freq;
+    }
 }
