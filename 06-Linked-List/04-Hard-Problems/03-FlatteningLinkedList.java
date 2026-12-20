@@ -40,4 +40,39 @@ class FlatteningLinkedList {
         }
         return dummy.child;
     }
+
+    // Optimal: merge sorted child lists recursively from right to left
+    static FNode mergeChild(FNode a, FNode b) {
+        FNode dummy = new FNode(0), tail = dummy;
+        while (a != null && b != null) {
+            if (a.data <= b.data) {
+                tail.child = a;
+                a = a.child;
+            } else {
+                tail.child = b;
+                b = b.child;
+            }
+            tail = tail.child;
+            tail.next = null;
+        }
+        tail.child = (a != null) ? a : b;
+        return dummy.child;
+    }
+
+    static FNode flattenOptimal(FNode head) {
+        if (head == null || head.next == null) return head;
+        FNode mergedRight = flattenOptimal(head.next);
+        head.next = null;
+        return mergeChild(head, mergedRight);
+    }
+
+    public static void main(String[] args) {
+        FNode n1 = new FNode(3);
+        FNode n2 = new FNode(2); n2.child = new FNode(10);
+        FNode n3 = new FNode(1); n3.child = new FNode(7); n3.child.child = new FNode(11);
+        n1.next = n2; n2.next = n3;
+        System.out.println(childStr(flattenBrute(n1)));
+        System.out.println(childStr(flattenOptimal(n1)));
+        System.out.println(childStr(flattenOptimal(null)));
+    }
 }
