@@ -59,4 +59,30 @@ class WordBreak {
         byte[] dp = new byte[s.length()];
         return canBreakMemo(s, 0, new HashSet<>(wordDict), dp);
     }
+
+    // Optimal: bottom-up DP marking reachable prefixes
+    static boolean wordBreakOptimal(String s, List<String> wordDict) {
+        if (s == null || wordDict == null) {
+            return false;
+        }
+        Set<String> dict = new HashSet<>(wordDict);
+        int n = s.length();
+        boolean[] dp = new boolean[n + 1];
+        dp[0] = true;
+        for (int i = 1; i <= n; i++) {
+            for (int j = 0; j < i; j++) {
+                if (dp[j] && dict.contains(s.substring(j, i))) {
+                    dp[i] = true;
+                    break;
+                }
+            }
+        }
+        return dp[n];
+    }
+
+    public static void main(String[] args) {
+        System.out.println(wordBreakBrute("leetcode", Arrays.asList("leet", "code")));
+        System.out.println(wordBreakBetter("applepenapple", Arrays.asList("apple", "pen")));
+        System.out.println(wordBreakOptimal("catsandog", Arrays.asList("cats", "dog", "sand", "and", "cat")));
+    }
 }
