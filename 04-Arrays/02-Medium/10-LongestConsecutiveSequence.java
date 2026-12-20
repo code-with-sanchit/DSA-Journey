@@ -62,4 +62,34 @@ class LongestConsecutiveSequence {
         }
         return best;
     }
+
+    // Optimal: HashSet starts counting only when num - 1 is absent
+    static int longestOptimal(int[] arr) {
+        if (arr == null || arr.length == 0) {
+            return 0;
+        }
+        Set<Integer> set = new HashSet<>();
+        for (int num : arr) {
+            set.add(num);
+        }
+        int best = 0;
+        for (int num : set) {
+            if (!set.contains(num - 1)) {
+                int cur = num;
+                int len = 1;
+                while (set.contains(cur + 1)) {
+                    cur++;
+                    len++;
+                }
+                best = Math.max(best, len);
+            }
+        }
+        return best;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(longestBrute(new int[]{100, 4, 200, 1, 3, 2}));
+        System.out.println(longestBetter(new int[]{0, 3, 7, 2, 5, 8, 4, 6, 0, 1}));
+        System.out.println(longestOptimal(new int[]{10, 5, 12, 3, 55, 30, 4, 11, 2}));
+    }
 }
