@@ -68,4 +68,24 @@ class IntersectionOfTwoLinkedLists {
         }
         return null;
     }
+
+    // Optimal: redirect each pointer to the other head upon hitting null
+    static Node intersectOptimal(Node a, Node b) {
+        if (a == null || b == null) return null;
+        Node p1 = a, p2 = b;
+        while (p1 != p2) {
+            p1 = (p1 == null) ? b : p1.next;
+            p2 = (p2 == null) ? a : p2.next;
+        }
+        return p1;
+    }
+
+    public static void main(String[] args) {
+        Node common = fromArray(new int[]{8, 4, 5});
+        Node a = new Node(4, new Node(1, common));
+        Node b = new Node(5, new Node(6, new Node(1, common)));
+        System.out.println(intersectBrute(a, b).data);
+        System.out.println(intersectBetter(a, b).data);
+        System.out.println(intersectOptimal(a, b).data);
+    }
 }
