@@ -32,4 +32,27 @@ class NthRoot {
         }
         return -1;
     }
+
+    // Optimal: binary search over [1..m]
+    static int nthRootOptimal(int n, int m) {
+        if (n <= 0 || m < 0) {
+            return -1;
+        }
+        if (m == 0) return 0;
+        int low = 1, high = m;
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+            int cmp = comparePow(mid, n, m);
+            if (cmp == 0) return mid;
+            if (cmp < 0) low = mid + 1;
+            else high = mid - 1;
+        }
+        return -1;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(nthRootBrute(3, 27));
+        System.out.println(nthRootOptimal(4, 69));
+        System.out.println(nthRootOptimal(2, 144));
+    }
 }
