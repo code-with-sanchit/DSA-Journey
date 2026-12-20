@@ -54,4 +54,26 @@ class TwoSum {
         }
         return new int[]{-1, -1};
     }
+
+    // Optimal: store seen values and look up complement in O(1)
+    static int[] twoSumOptimal(int[] arr, int target) {
+        if (arr == null || arr.length < 2) {
+            return new int[]{-1, -1};
+        }
+        Map<Integer, Integer> seen = new HashMap<>();
+        for (int i = 0; i < arr.length; i++) {
+            int need = target - arr[i];
+            if (seen.containsKey(need)) {
+                return new int[]{seen.get(need), i};
+            }
+            seen.put(arr[i], i);
+        }
+        return new int[]{-1, -1};
+    }
+
+    public static void main(String[] args) {
+        System.out.println(Arrays.toString(twoSumBrute(new int[]{2, 7, 11, 15}, 9)));
+        System.out.println(Arrays.toString(twoSumBetter(new int[]{3, 2, 4}, 6)));
+        System.out.println(Arrays.toString(twoSumOptimal(new int[]{3, 3}, 6)));
+    }
 }
