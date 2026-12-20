@@ -27,4 +27,26 @@ class LongestIncreasingSubsequence {
         }
         return best;
     }
+
+    // Optimal: maintain smallest tail per length via binary search
+    static int lisOptimal(int[] nums) {
+        if (nums == null || nums.length == 0) return 0;
+        List<Integer> tails = new ArrayList<>();
+        for (int x : nums) {
+            int l = 0, r = tails.size();
+            while (l < r) {
+                int m = l + (r - l) / 2;
+                if (tails.get(m) < x) l = m + 1;
+                else r = m;
+            }
+            if (l == tails.size()) tails.add(x);
+            else tails.set(l, x);
+        }
+        return tails.size();
+    }
+
+    public static void main(String[] args) {
+        System.out.println(lisDP(new int[]{10, 9, 2, 5, 3, 7, 101, 18}));
+        System.out.println(lisOptimal(new int[]{0, 1, 0, 3, 2, 3}));
+    }
 }
