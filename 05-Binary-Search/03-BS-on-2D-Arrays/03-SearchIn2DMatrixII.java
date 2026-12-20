@@ -36,4 +36,28 @@ class SearchIn2DMatrixII {
         }
         return false;
     }
+
+    // Optimal: staircase walk starting from top-right corner
+    static boolean searchOptimal(int[][] mat, int target) {
+        if (mat == null || mat.length == 0 || mat[0].length == 0) return false;
+        int r = 0, c = mat[0].length - 1;
+        while (r < mat.length && c >= 0) {
+            if (mat[r][c] == target) return true;
+            if (mat[r][c] > target) c--;
+            else r++;
+        }
+        return false;
+    }
+
+    public static void main(String[] args) {
+        int[][] m = {
+            {1, 4, 7, 11, 15},
+            {2, 5, 8, 12, 19},
+            {3, 6, 9, 16, 22},
+            {10, 13, 14, 17, 24}
+        };
+        System.out.println(searchBrute(m, 5));
+        System.out.println(searchBetter(m, 20));
+        System.out.println(searchOptimal(m, 14));
+    }
 }
