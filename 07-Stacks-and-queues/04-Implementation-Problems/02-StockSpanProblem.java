@@ -27,4 +27,23 @@ class StockSpanProblem {
         }
         return res;
     }
+
+    // Optimal: monotonic decreasing stack of indices
+    static int[] spanOptimal(int[] prices) {
+        if (prices == null || prices.length == 0) return new int[0];
+        int[] res = new int[prices.length];
+        Stack<Integer> st = new Stack<>();
+        for (int i = 0; i < prices.length; i++) {
+            while (!st.isEmpty() && prices[st.peek()] <= prices[i]) st.pop();
+            res[i] = st.isEmpty() ? (i + 1) : (i - st.peek());
+            st.push(i);
+        }
+        return res;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(Arrays.toString(spanBrute(new int[]{100, 80, 60, 70, 60, 75, 85})));
+        System.out.println(Arrays.toString(spanOptimal(new int[]{10, 4, 5, 90, 120, 80})));
+        System.out.println(Arrays.toString(spanOptimal(new int[]{7, 7, 7})));
+    }
 }
