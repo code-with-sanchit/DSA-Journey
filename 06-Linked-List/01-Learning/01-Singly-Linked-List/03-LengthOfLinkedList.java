@@ -42,4 +42,21 @@ class LengthOfLinkedList {
         if (head == null) return 0;
         return 1 + lengthRec(head.next);
     }
+
+    // Optimal: iterative traversal with O(1) space
+    static int lengthIter(Node head) {
+        int count = 0;
+        Node cur = head;
+        while (cur != null) {
+            count++;
+            cur = cur.next;
+        }
+        return count;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(lengthRec(fromArray(new int[]{1, 2, 3, 4, 5})));
+        System.out.println(lengthIter(fromArray(new int[]{10, 20})));
+        System.out.println(lengthIter(null));
+    }
 }
