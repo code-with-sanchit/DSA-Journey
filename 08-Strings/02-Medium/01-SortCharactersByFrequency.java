@@ -28,4 +28,29 @@ class SortCharactersByFrequency {
         }
         return sb.toString();
     }
+
+    // Optimal: bucket characters by their exact frequency in O(N)
+    static String sortOptimal(String s) {
+        if (s == null || s.isEmpty()) return "";
+        Map<Character, Integer> freq = new HashMap<>();
+        for (char c : s.toCharArray()) freq.put(c, freq.getOrDefault(c, 0) + 1);
+        List<List<Character>> buckets = new ArrayList<>();
+        for (int i = 0; i <= s.length(); i++) buckets.add(new ArrayList<>());
+        for (Map.Entry<Character, Integer> e : freq.entrySet()) {
+            buckets.get(e.getValue()).add(e.getKey());
+        }
+        StringBuilder sb = new StringBuilder();
+        for (int f = s.length(); f >= 1; f--) {
+            for (char c : buckets.get(f)) {
+                for (int i = 0; i < f; i++) sb.append(c);
+            }
+        }
+        return sb.toString();
+    }
+
+    public static void main(String[] args) {
+        System.out.println(sortBrute("tree"));
+        System.out.println(sortOptimal("cccaaa"));
+        System.out.println(sortOptimal("Aabb"));
+    }
 }
