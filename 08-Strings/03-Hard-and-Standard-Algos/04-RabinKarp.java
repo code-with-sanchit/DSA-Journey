@@ -24,4 +24,35 @@ class RabinKarp {
         }
         return res;
     }
+
+    // Optimal average: rolling hash filters non-matching windows in O(1)
+    static List<Integer> searchRabinKarp(String text, String pat) {
+        List<Integer> res = new ArrayList<>();
+        if (text == null || pat == null || pat.isEmpty() || pat.length() > text.length()) return res;
+        int n = text.length(), m = pat.length();
+        long base = 256L, mod = 1_000_000_007L;
+        long h = 1;
+        for (int i = 0; i < m - 1; i++) h = (h * base) % mod;
+        long pHash = 0, tHash = 0;
+        for (int i = 0; i < m; i++) {
+            pHash = (pHash * base + pat.charAt(i)) % mod;
+            tHash = (tHash * base + text.charAt(i)) % mod;
+        }
+        for (int i = 0; i <= n - m; i++) {
+            if (pHash == tHash && text.regionMatches(i, pat, 0, m)) {
+                res.add(i);
+            }
+            if (i < n - m) {
+                tHash = ((tHash - text.charAt(i) * h) % mod + mod) % mod;
+                tHash = (tHash * base + text.charAt(i + m)) % mod;
+            }
+        }
+        return res;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(searchBrute("ababcabcabababd", "ababd"));
+        System.out.println(searchRabinKarp("aaaaa", "aa"));
+        System.out.println(searchRabinKarp("hello world", "xyz"));
+    }
 }
