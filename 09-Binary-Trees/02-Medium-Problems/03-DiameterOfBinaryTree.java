@@ -33,4 +33,25 @@ class DiameterOfBinaryTree {
         int through = height(r.left) + height(r.right);
         return Math.max(through, Math.max(diameterBrute(r.left), diameterBrute(r.right)));
     }
+
+    // Optimal: update diameter array while returning subtree height
+    static int dfs(Node r, int[] best) {
+        if (r == null) return 0;
+        int lh = dfs(r.left, best);
+        int rh = dfs(r.right, best);
+        best[0] = Math.max(best[0], lh + rh);
+        return 1 + Math.max(lh, rh);
+    }
+
+    static int diameterOptimal(Node r) {
+        int[] best = new int[1];
+        dfs(r, best);
+        return best[0];
+    }
+
+    public static void main(String[] args) {
+        System.out.println(diameterBrute(sampleTree()));
+        System.out.println(diameterOptimal(new Node(1, new Node(2), null)));
+        System.out.println(diameterOptimal(null));
+    }
 }
