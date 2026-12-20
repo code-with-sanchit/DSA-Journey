@@ -47,4 +47,23 @@ class FindMissingNumber {
         }
         return -1;
     }
+
+    // Optimal: XOR avoids integer overflow of sum formula on large n
+    static int missingOptimal(int[] arr, int n) {
+        if (arr == null || n <= 0) {
+            return -1;
+        }
+        int xor = 0;
+        for (int i = 0; i < arr.length; i++) {
+            xor ^= arr[i] ^ (i + 1);
+        }
+        xor ^= n;
+        return xor;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(missingBrute(new int[]{1, 2, 4, 5}, 5));
+        System.out.println(missingBetter(new int[]{1, 3}, 3));
+        System.out.println(missingOptimal(new int[]{2, 3, 4, 5}, 5));
+    }
 }
