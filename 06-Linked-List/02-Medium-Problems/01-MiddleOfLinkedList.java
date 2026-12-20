@@ -46,4 +46,21 @@ class MiddleOfLinkedList {
         for (int i = 0; i < len / 2; i++) cur = cur.next;
         return cur;
     }
+
+    // Optimal: slow moves 1 step, fast moves 2 steps
+    static Node middleOptimal(Node head) {
+        if (head == null) return null;
+        Node slow = head, fast = head;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        return slow;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(middleBrute(fromArray(new int[]{1, 2, 3, 4, 5})).data);
+        System.out.println(middleOptimal(fromArray(new int[]{1, 2, 3, 4, 5, 6})).data);
+        System.out.println(middleOptimal(fromArray(new int[]{7})).data);
+    }
 }
