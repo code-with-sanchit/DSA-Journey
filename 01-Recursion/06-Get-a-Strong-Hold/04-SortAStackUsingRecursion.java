@@ -28,4 +28,36 @@ class SortAStackUsingRecursion {
             st.push(num);
         }
     }
+
+    // Optimal (recursion constraint): insert element into already sorted stack
+    static void insertSorted(Stack<Integer> st, int val) {
+        if (st.isEmpty() || st.peek() <= val) {
+            st.push(val);
+            return;
+        }
+        int top = st.pop();
+        insertSorted(st, val);
+        st.push(top);
+    }
+
+    static void sortRecursive(Stack<Integer> st) {
+        if (st == null || st.size() <= 1) {
+            return;
+        }
+        int top = st.pop();
+        sortRecursive(st);
+        insertSorted(st, top);
+    }
+
+    public static void main(String[] args) {
+        Stack<Integer> s1 = new Stack<>();
+        for (int x : new int[]{3, 1, 4, 2}) s1.push(x);
+        sortWithList(s1);
+        System.out.println("list sort: " + s1);
+
+        Stack<Integer> s2 = new Stack<>();
+        for (int x : new int[]{30, -5, 18, 14, -3}) s2.push(x);
+        sortRecursive(s2);
+        System.out.println("recursive sort: " + s2);
+    }
 }
