@@ -40,4 +40,27 @@ class PostorderTraversal {
         dfs(root, res);
         return res;
     }
+
+    // Iterative postorder by reversing Root -> Right -> Left
+    static List<Integer> postorderIter(Node root) {
+        List<Integer> res = new ArrayList<>();
+        if (root == null) return res;
+        Stack<Node> st = new Stack<>();
+        st.push(root);
+        while (!st.isEmpty()) {
+            Node cur = st.pop();
+            res.add(cur.val);
+            if (cur.left != null) st.push(cur.left);
+            if (cur.right != null) st.push(cur.right);
+        }
+        Collections.reverse(res);
+        return res;
+    }
+
+    public static void main(String[] args) {
+        Node root = sampleTree();
+        System.out.println(postorderRec(root));
+        System.out.println(postorderIter(root));
+        System.out.println(postorderIter(null));
+    }
 }
