@@ -35,4 +35,42 @@ class SortZerosOnesTwos {
         while (c1-- > 0) arr[idx++] = 1;
         while (c2-- > 0) arr[idx++] = 2;
     }
+
+    // Optimal: Dutch National Flag partitions 0s, 1s, 2s in a single pass
+    static void sortOptimal(int[] arr) {
+        if (arr == null || arr.length <= 1) {
+            return;
+        }
+        int low = 0, mid = 0, high = arr.length - 1;
+        while (mid <= high) {
+            if (arr[mid] == 0) {
+                int t = arr[low];
+                arr[low] = arr[mid];
+                arr[mid] = t;
+                low++;
+                mid++;
+            } else if (arr[mid] == 1) {
+                mid++;
+            } else {
+                int t = arr[mid];
+                arr[mid] = arr[high];
+                arr[high] = t;
+                high--;
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        int[] a = {2, 0, 2, 1, 1, 0};
+        sortBrute(a);
+        System.out.println(Arrays.toString(a));
+
+        int[] b = {2, 0, 1};
+        sortBetter(b);
+        System.out.println(Arrays.toString(b));
+
+        int[] c = {1, 2, 0, 2, 1, 0, 1, 0};
+        sortOptimal(c);
+        System.out.println(Arrays.toString(c));
+    }
 }
