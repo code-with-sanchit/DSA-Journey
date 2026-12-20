@@ -27,4 +27,36 @@ class FindPeakElementII {
         }
         return new int[]{-1, -1};
     }
+
+    // Optimal: binary search columns, picking row maximum inside mid column
+    static int[] findPeakOptimal(int[][] mat) {
+        if (mat == null || mat.length == 0 || mat[0].length == 0) return new int[]{-1, -1};
+        int m = mat.length, n = mat[0].length;
+        int low = 0, high = n - 1;
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+            int maxRow = 0;
+            for (int r = 1; r < m; r++) {
+                if (mat[r][mid] > mat[maxRow][mid]) {
+                    maxRow = r;
+                }
+            }
+            int left = (mid > 0) ? mat[maxRow][mid - 1] : -1;
+            int right = (mid < n - 1) ? mat[maxRow][mid + 1] : -1;
+            if (mat[maxRow][mid] > left && mat[maxRow][mid] > right) {
+                return new int[]{maxRow, mid};
+            } else if (left > mat[maxRow][mid]) {
+                high = mid - 1;
+            } else {
+                low = mid + 1;
+            }
+        }
+        return new int[]{-1, -1};
+    }
+
+    public static void main(String[] args) {
+        System.out.println(Arrays.toString(findPeakBrute(new int[][]{{1, 4}, {3, 2}})));
+        System.out.println(Arrays.toString(findPeakOptimal(new int[][]{{10, 20, 15}, {21, 30, 14}, {7, 16, 32}})));
+        System.out.println(Arrays.toString(findPeakOptimal(new int[][]{{42}})));
+    }
 }
