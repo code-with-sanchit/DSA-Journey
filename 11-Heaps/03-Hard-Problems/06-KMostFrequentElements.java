@@ -30,4 +30,31 @@ class KMostFrequentElements {
         for (int i = res.length - 1; i >= 0; i--) res[i] = pq.poll()[0];
         return res;
     }
+
+    // Optimal: bucket sort by frequency count in O(N)
+    static int[] topKBucket(int[] nums, int k) {
+        if (nums == null || nums.length == 0 || k <= 0) return new int[0];
+        Map<Integer, Integer> freq = new HashMap<>();
+        for (int n : nums) freq.put(n, freq.getOrDefault(n, 0) + 1);
+        List<List<Integer>> buckets = new ArrayList<>();
+        for (int i = 0; i <= nums.length; i++) buckets.add(new ArrayList<>());
+        for (Map.Entry<Integer, Integer> e : freq.entrySet()) {
+            buckets.get(e.getValue()).add(e.getKey());
+        }
+        int[] res = new int[Math.min(k, freq.size())];
+        int idx = 0;
+        for (int f = nums.length; f >= 1 && idx < res.length; f--) {
+            for (int val : buckets.get(f)) {
+                res[idx++] = val;
+                if (idx == res.length) break;
+            }
+        }
+        return res;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(Arrays.toString(topKHeap(new int[]{1, 1, 1, 2, 2, 3}, 2)));
+        System.out.println(Arrays.toString(topKBucket(new int[]{4, 1, -1, 2, -1, 2, 3}, 2)));
+        System.out.println(Arrays.toString(topKBucket(new int[]{1}, 1)));
+    }
 }
