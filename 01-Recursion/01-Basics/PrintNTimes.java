@@ -15,4 +15,22 @@ class PrintNTimes {
             System.out.println("hello");
         }
     }
+
+    // Optimal: recursion with base case stopping at zero
+    static void printRecursive(int n) {
+        if (n <= 0) {
+            return;
+        }
+        System.out.println("hello");
+        printRecursive(n - 1);
+    }
+
+    public static void main(String[] args) {
+        System.out.println("loop n=3:");
+        printLoop(3);
+        System.out.println("recursive n=3:");
+        printRecursive(3);
+        System.out.println("recursive n=0:");
+        printRecursive(0);
+    }
 }
