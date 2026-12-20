@@ -35,4 +35,31 @@ class FlattenBinaryTreeToLinkedList {
     static void flattenRecursive(Node root) {
         flattenRecHelper(root, new Node[1]);
     }
+
+    // Optimal: Morris-style in-place rewiring using O(1) extra space
+    static void flattenOptimal(Node root) {
+        Node cur = root;
+        while (cur != null) {
+            if (cur.left != null) {
+                Node pred = cur.left;
+                while (pred.right != null) pred = pred.right;
+                pred.right = cur.right;
+                cur.right = cur.left;
+                cur.left = null;
+            }
+            cur = cur.right;
+        }
+    }
+
+    public static void main(String[] args) {
+        Node a = sampleTree();
+        flattenRecursive(a);
+        for (Node c = a; c != null; c = c.right) System.out.print(c.val + " ");
+        System.out.println();
+
+        Node b = sampleTree();
+        flattenOptimal(b);
+        for (Node c = b; c != null; c = c.right) System.out.print(c.val + " ");
+        System.out.println();
+    }
 }
