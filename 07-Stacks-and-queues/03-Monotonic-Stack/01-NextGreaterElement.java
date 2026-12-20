@@ -28,4 +28,24 @@ class NextGreaterElement {
         }
         return res;
     }
+
+    // Optimal: monotonic decreasing stack walking right to left
+    static int[] ngeOptimal(int[] arr) {
+        if (arr == null || arr.length == 0) return new int[0];
+        int n = arr.length;
+        int[] res = new int[n];
+        Stack<Integer> st = new Stack<>();
+        for (int i = n - 1; i >= 0; i--) {
+            while (!st.isEmpty() && st.peek() <= arr[i]) st.pop();
+            res[i] = st.isEmpty() ? -1 : st.peek();
+            st.push(arr[i]);
+        }
+        return res;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(Arrays.toString(ngeBrute(new int[]{4, 1, 2, 5})));
+        System.out.println(Arrays.toString(ngeOptimal(new int[]{6, 0, 8, 1, 3})));
+        System.out.println(Arrays.toString(ngeOptimal(new int[]{5, 4, 3})));
+    }
 }
