@@ -16,4 +16,18 @@ class IntroductionToDP {
         if (n <= 1) return n;
         return fibRec(n - 1) + fibRec(n - 2);
     }
+
+    // Better: top-down memoization
+    static int fibMemoHelper(int n, int[] dp) {
+        if (n <= 1) return n;
+        if (dp[n] != -1) return dp[n];
+        return dp[n] = fibMemoHelper(n - 1, dp) + fibMemoHelper(n - 2, dp);
+    }
+
+    static int fibMemo(int n) {
+        if (n < 0) return -1;
+        int[] dp = new int[n + 1];
+        Arrays.fill(dp, -1);
+        return fibMemoHelper(n, dp);
+    }
 }
