@@ -37,4 +37,25 @@ class TaskScheduler {
         }
         return time;
     }
+
+    // Optimal: O(N) math formula based on max frequency and tie count
+    static int leastIntervalOptimal(char[] tasks, int n) {
+        if (tasks == null || tasks.length == 0) return 0;
+        int[] freq = new int[26];
+        int maxF = 0;
+        for (char c : tasks) {
+            int f = ++freq[c - 'A'];
+            if (f > maxF) maxF = f;
+        }
+        int maxCount = 0;
+        for (int f : freq) if (f == maxF) maxCount++;
+        int frames = (maxF - 1) * (n + 1) + maxCount;
+        return Math.max(tasks.length, frames);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(leastIntervalHeap(new char[]{'A','A','A','B','B','B'}, 2));
+        System.out.println(leastIntervalOptimal(new char[]{'A','A','A','B','B','B'}, 0));
+        System.out.println(leastIntervalOptimal(new char[]{'A','A','A','A','A','A','B','C','D','E','F','G'}, 2));
+    }
 }
