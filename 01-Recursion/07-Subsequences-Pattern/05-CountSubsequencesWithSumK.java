@@ -28,4 +28,29 @@ class CountSubsequencesWithSumK {
         }
         return rec(arr, 0, 0, k);
     }
+
+    // Better: top-down memoization
+    static int memo(int[] arr, int idx, int target, int[][] dp) {
+        if (idx == arr.length) {
+            return (target == 0) ? 1 : 0;
+        }
+        if (dp[idx][target] != -1) {
+            return dp[idx][target];
+        }
+        int skip = memo(arr, idx + 1, target, dp);
+        int take = (arr[idx] <= target) ? memo(arr, idx + 1, target - arr[idx], dp) : 0;
+        dp[idx][target] = skip + take;
+        return dp[idx][target];
+    }
+
+    static int countBetter(int[] arr, int k) {
+        if (arr == null || arr.length == 0 || k < 0) {
+            return 0;
+        }
+        int[][] dp = new int[arr.length][k + 1];
+        for (int[] row : dp) {
+            Arrays.fill(row, -1);
+        }
+        return memo(arr, 0, k, dp);
+    }
 }
