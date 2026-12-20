@@ -50,4 +50,30 @@ class RotateLinkedList {
         }
         return head;
     }
+
+    // Optimal: form temporary cycle and break at new tail
+    static Node rotateOptimal(Node head, int k) {
+        if (head == null || head.next == null || k <= 0) return head;
+        int len = 1;
+        Node tail = head;
+        while (tail.next != null) {
+            tail = tail.next;
+            len++;
+        }
+        k %= len;
+        if (k == 0) return head;
+        tail.next = head;
+        int steps = len - k;
+        Node newTail = head;
+        for (int i = 1; i < steps; i++) newTail = newTail.next;
+        Node newHead = newTail.next;
+        newTail.next = null;
+        return newHead;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(toStr(rotateBrute(fromArray(new int[]{1, 2, 3, 4, 5}), 2)));
+        System.out.println(toStr(rotateOptimal(fromArray(new int[]{0, 1, 2}), 4)));
+        System.out.println(toStr(rotateOptimal(fromArray(new int[]{1, 2}), 2)));
+    }
 }
