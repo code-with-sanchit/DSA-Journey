@@ -1,0 +1,33 @@
+/**
+ * Problem: Find the element that appears once when all others appear twice
+ * Difficulty: Easy
+ * Pattern: Bitwise XOR
+ * Approach: Count each value with nested loops as brute, HashMap counts as better, XOR all elements as optimal.
+ * TC: O(N^2) brute, O(N) better/optimal
+ * SC: O(1) brute/optimal, O(N) better
+ */
+
+import java.util.HashMap;
+import java.util.Map;
+
+class FindTheSingleNumber {
+
+    // Brute: count frequency of every element with nested loops
+    static int singleBrute(int[] arr) {
+        if (arr == null || arr.length == 0) {
+            return -1;
+        }
+        for (int i = 0; i < arr.length; i++) {
+            int cnt = 0;
+            for (int val : arr) {
+                if (val == arr[i]) {
+                    cnt++;
+                }
+            }
+            if (cnt == 1) {
+                return arr[i];
+            }
+        }
+        return -1;
+    }
+}
