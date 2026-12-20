@@ -43,4 +43,29 @@ class CountPalindromicSubsequences {
         for (long[] row : dp) Arrays.fill(row, -1);
         return memo(s, 0, n - 1, dp);
     }
+
+    // Optimal: bottom-up interval DP by substring length
+    static long countOptimal(String s) {
+        if (s == null || s.isEmpty()) return 0;
+        int n = s.length();
+        long[][] dp = new long[n][n];
+        for (int i = 0; i < n; i++) dp[i][i] = 1;
+        for (int len = 2; len <= n; len++) {
+            for (int i = 0; i + len - 1 < n; i++) {
+                int j = i + len - 1;
+                if (s.charAt(i) == s.charAt(j)) {
+                    dp[i][j] = (1 + dp[i + 1][j] + dp[i][j - 1]) % MOD;
+                } else {
+                    dp[i][j] = (dp[i + 1][j] + dp[i][j - 1] - dp[i + 1][j - 1] + MOD) % MOD;
+                }
+            }
+        }
+        return dp[0][n - 1];
+    }
+
+    public static void main(String[] args) {
+        System.out.println(rec("abcd", 0, 3));
+        System.out.println(countBetter("aab"));
+        System.out.println(countOptimal("aaaa"));
+    }
 }
