@@ -48,4 +48,36 @@ class MajorityElementNByTwo {
         }
         return -1;
     }
+
+    // Optimal: Boyer-Moore voting plus verification pass
+    static int majorityOptimal(int[] arr) {
+        if (arr == null || arr.length == 0) {
+            return -1;
+        }
+        int candidate = 0;
+        int count = 0;
+        for (int num : arr) {
+            if (count == 0) {
+                candidate = num;
+                count = 1;
+            } else if (num == candidate) {
+                count++;
+            } else {
+                count--;
+            }
+        }
+        int freq = 0;
+        for (int num : arr) {
+            if (num == candidate) {
+                freq++;
+            }
+        }
+        return (freq > arr.length / 2) ? candidate : -1;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(majorityBrute(new int[]{2, 2, 1, 1, 1, 2, 2}));
+        System.out.println(majorityBetter(new int[]{3, 2, 3}));
+        System.out.println(majorityOptimal(new int[]{1, 2, 3, 4}));
+    }
 }
