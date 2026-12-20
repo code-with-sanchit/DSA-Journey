@@ -48,4 +48,30 @@ class StartingPointOfLoop {
         }
         return null;
     }
+
+    // Optimal: after slow and fast meet, move slow to head and step both by 1
+    static Node startOptimal(Node head) {
+        Node slow = head, fast = head;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+            if (slow == fast) {
+                slow = head;
+                while (slow != fast) {
+                    slow = slow.next;
+                    fast = fast.next;
+                }
+                return slow;
+            }
+        }
+        return null;
+    }
+
+    public static void main(String[] args) {
+        Node a = fromArray(new int[]{3, 2, 0, -4});
+        a.next.next.next.next = a.next;
+        System.out.println(startBrute(a).data);
+        System.out.println(startOptimal(a).data);
+        System.out.println(startOptimal(fromArray(new int[]{1, 2})));
+    }
 }
