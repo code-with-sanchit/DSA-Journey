@@ -22,4 +22,43 @@ class HowManyTimesArrayIsRotated {
         }
         return minIdx;
     }
+
+    // Optimal: binary search keeping minimum value and its index
+    static int rotationsOptimal(int[] arr) {
+        if (arr == null || arr.length == 0) {
+            return -1;
+        }
+        int low = 0, high = arr.length - 1;
+        int minVal = arr[0], minIdx = 0;
+        while (low <= high) {
+            if (arr[low] <= arr[high]) {
+                if (arr[low] < minVal) {
+                    minVal = arr[low];
+                    minIdx = low;
+                }
+                break;
+            }
+            int mid = low + (high - low) / 2;
+            if (arr[low] <= arr[mid]) {
+                if (arr[low] < minVal) {
+                    minVal = arr[low];
+                    minIdx = low;
+                }
+                low = mid + 1;
+            } else {
+                if (arr[mid] < minVal) {
+                    minVal = arr[mid];
+                    minIdx = mid;
+                }
+                high = mid - 1;
+            }
+        }
+        return minIdx;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(rotationsBrute(new int[]{4, 5, 6, 7, 0, 1, 2, 3}));
+        System.out.println(rotationsOptimal(new int[]{3, 4, 5, 1, 2}));
+        System.out.println(rotationsOptimal(new int[]{1, 2, 3, 4}));
+    }
 }
