@@ -35,4 +35,27 @@ class CheckPalindromeString {
         }
         return helper(s, 0, s.length() - 1);
     }
+
+    // Optimal: two pointers with constant extra space
+    static boolean isPalindromeOptimal(String s) {
+        if (s == null) {
+            return false;
+        }
+        int left = 0;
+        int right = s.length() - 1;
+        while (left < right) {
+            if (s.charAt(left) != s.charAt(right)) {
+                return false;
+            }
+            left++;
+            right--;
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("madam brute: " + isPalindromeBrute("madam"));
+        System.out.println("racecar rec: " + isPalindromeRecursive("racecar"));
+        System.out.println("hello opt: " + isPalindromeOptimal("hello"));
+    }
 }
