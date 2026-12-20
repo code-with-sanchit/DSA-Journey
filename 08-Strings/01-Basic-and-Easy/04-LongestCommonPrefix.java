@@ -25,4 +25,21 @@ class LongestCommonPrefix {
         }
         return first;
     }
+
+    // Better (sorting): compare only first and last lexicographically sorted strings
+    static String lcpSort(String[] strs) {
+        if (strs == null || strs.length == 0) return "";
+        String[] copy = Arrays.copyOf(strs, strs.length);
+        Arrays.sort(copy);
+        String a = copy[0], b = copy[copy.length - 1];
+        int i = 0;
+        while (i < a.length() && i < b.length() && a.charAt(i) == b.charAt(i)) i++;
+        return a.substring(0, i);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(lcpVertical(new String[]{"flower", "flow", "flight"}));
+        System.out.println(lcpSort(new String[]{"dog", "racecar", "car"}));
+        System.out.println(lcpVertical(new String[]{"interview", "interact"}));
+    }
 }
