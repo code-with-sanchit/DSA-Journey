@@ -26,4 +26,25 @@ class LongestSubstringWithoutRepeatingCharacters {
         }
         return best;
     }
+
+    // Optimal: jump left pointer straight to lastIndex[c] + 1
+    static int lengthOptimal(String s) {
+        if (s == null || s.isEmpty()) return 0;
+        int[] last = new int[256];
+        Arrays.fill(last, -1);
+        int left = 0, best = 0;
+        for (int right = 0; right < s.length(); right++) {
+            char c = s.charAt(right);
+            if (last[c] >= left) left = last[c] + 1;
+            last[c] = right;
+            best = Math.max(best, right - left + 1);
+        }
+        return best;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(lengthBrute("abcabcbb"));
+        System.out.println(lengthOptimal("bbbbb"));
+        System.out.println(lengthOptimal("pwwkew"));
+    }
 }
