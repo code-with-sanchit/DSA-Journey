@@ -25,4 +25,30 @@ class CountNumberOfSubstrings {
         }
         return ans;
     }
+
+    // Optimal: exactly(k) = atMost(k) - atMost(k - 1)
+    static int atMost(String s, int k) {
+        if (k <= 0) return 0;
+        int[] freq = new int[26];
+        int left = 0, distinct = 0, total = 0;
+        for (int right = 0; right < s.length(); right++) {
+            if (freq[s.charAt(right) - 'a']++ == 0) distinct++;
+            while (distinct > k) {
+                if (--freq[s.charAt(left++) - 'a'] == 0) distinct--;
+            }
+            total += (right - left + 1);
+        }
+        return total;
+    }
+
+    static int countOptimal(String s, int k) {
+        if (s == null || s.isEmpty() || k <= 0) return 0;
+        return atMost(s, k) - atMost(s, k - 1);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(countBrute("aba", 2));
+        System.out.println(countOptimal("abaaca", 1));
+        System.out.println(countOptimal("abcbaa", 3));
+    }
 }
