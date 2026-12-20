@@ -36,4 +36,27 @@ class ConstructBSTFromPreorder {
         for (int v : pre) root = insert(root, v);
         return root;
     }
+
+    // Optimal: O(N) construction using upper bound and shared index
+    static Node buildRec(int[] pre, int[] idx, int bound) {
+        if (idx[0] >= pre.length || pre[idx[0]] > bound) return null;
+        Node root = new Node(pre[idx[0]++]);
+        root.left = buildRec(pre, idx, root.val);
+        root.right = buildRec(pre, idx, bound);
+        return root;
+    }
+
+    static Node buildOptimal(int[] pre) {
+        if (pre == null || pre.length == 0) return null;
+        return buildRec(pre, new int[]{0}, Integer.MAX_VALUE);
+    }
+
+    public static void main(String[] args) {
+        int[] pre = {8, 5, 1, 7, 10, 12};
+        Node r1 = buildBrute(pre);
+        Node r2 = buildOptimal(pre);
+        System.out.println(r1.val + " " + r1.left.right.val);
+        System.out.println(r2.val + " " + r2.right.right.val);
+        System.out.println(buildOptimal(new int[0]));
+    }
 }
