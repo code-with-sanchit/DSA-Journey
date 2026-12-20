@@ -36,4 +36,25 @@ class MinimizeMaxDistanceToGasStations {
         }
         return ans;
     }
+
+    // Better: max-heap picks the largest current section in O(log N)
+    static double minMaxDistBetter(int[] stations, int k) {
+        if (stations == null || stations.length < 2 || k < 0) {
+            return -1;
+        }
+        int gaps = stations.length - 1;
+        int[] added = new int[gaps];
+        PriorityQueue<double[]> pq = new PriorityQueue<>((a, b) -> Double.compare(b[0], a[0]));
+        for (int i = 0; i < gaps; i++) {
+            pq.offer(new double[]{stations[i + 1] - stations[i], i});
+        }
+        for (int s = 0; s < k; s++) {
+            double[] top = pq.poll();
+            int idx = (int) top[1];
+            added[idx]++;
+            double newLen = (double) (stations[idx + 1] - stations[idx]) / (added[idx] + 1);
+            pq.offer(new double[]{newLen, idx});
+        }
+        return pq.peek()[0];
+    }
 }
