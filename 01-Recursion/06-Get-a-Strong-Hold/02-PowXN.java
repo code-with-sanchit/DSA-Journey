@@ -42,4 +42,28 @@ class PowXN {
         }
         return fastRec(x, exp);
     }
+
+    // Optimal: iterative binary exponentiation
+    static double powOptimal(double x, int n) {
+        long exp = n;
+        if (exp < 0) {
+            x = 1.0 / x;
+            exp = -exp;
+        }
+        double ans = 1.0;
+        while (exp > 0) {
+            if ((exp & 1L) == 1L) {
+                ans *= x;
+            }
+            x *= x;
+            exp >>= 1;
+        }
+        return ans;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(powBrute(2.0, 10));
+        System.out.println(powRecursive(2.0, -2));
+        System.out.println(powOptimal(2.1, 3));
+    }
 }
