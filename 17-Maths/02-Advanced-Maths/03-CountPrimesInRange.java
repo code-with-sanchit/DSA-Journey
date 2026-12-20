@@ -24,4 +24,26 @@ class CountPrimesInRange {
         for (int i = Math.max(2, l); i <= r; i++) if (isPrime(i)) cnt++;
         return cnt;
     }
+
+    // Optimal: Sieve of Eratosthenes + prefix prime counts
+    static int countSieve(int l, int r) {
+        if (r < 2 || l > r) return 0;
+        boolean[] isP = new boolean[r + 1];
+        Arrays.fill(isP, true);
+        isP[0] = isP[1] = false;
+        for (int p = 2; (long) p * p <= r; p++) {
+            if (isP[p]) {
+                for (int m = p * p; m <= r; m += p) isP[m] = false;
+            }
+        }
+        int cnt = 0;
+        for (int i = Math.max(2, l); i <= r; i++) if (isP[i]) cnt++;
+        return cnt;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(countBrute(1, 20));
+        System.out.println(countSieve(10, 50));
+        System.out.println(countSieve(0, 1));
+    }
 }
