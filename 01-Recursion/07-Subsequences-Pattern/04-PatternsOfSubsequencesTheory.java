@@ -40,4 +40,28 @@ class PatternsOfSubsequencesTheory {
 
         return findOne(arr, idx + 1, sum, k, cur);
     }
+
+    // Pattern 3: return left count plus right count
+    static int countAll(int[] arr, int idx, int sum, int k) {
+        if (idx == arr.length) {
+            return (sum == k) ? 1 : 0;
+        }
+        int take = countAll(arr, idx + 1, sum + arr[idx], k);
+        int skip = countAll(arr, idx + 1, sum, k);
+        return take + skip;
+    }
+
+    public static void main(String[] args) {
+        int[] arr = {1, 2, 1};
+        int k = 2;
+        List<List<Integer>> all = new ArrayList<>();
+        collectAll(arr, 0, 0, k, new ArrayList<>(), all);
+        System.out.println("all: " + all);
+
+        List<Integer> one = new ArrayList<>();
+        findOne(arr, 0, 0, k, one);
+        System.out.println("one: " + one);
+
+        System.out.println("count: " + countAll(arr, 0, 0, k));
+    }
 }
