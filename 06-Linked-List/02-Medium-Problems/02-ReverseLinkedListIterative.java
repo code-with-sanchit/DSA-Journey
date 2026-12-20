@@ -47,4 +47,22 @@ class ReverseLinkedListIterative {
         for (Node c = head; c != null; c = c.next) c.data = st.pop();
         return head;
     }
+
+    // Optimal: reverse pointers in place
+    static Node reverseOptimal(Node head) {
+        Node prev = null, cur = head;
+        while (cur != null) {
+            Node front = cur.next;
+            cur.next = prev;
+            prev = cur;
+            cur = front;
+        }
+        return prev;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(toStr(reverseBrute(fromArray(new int[]{1, 2, 3, 4}))));
+        System.out.println(toStr(reverseOptimal(fromArray(new int[]{5, 10, 15}))));
+        System.out.println(toStr(reverseOptimal(null)));
+    }
 }
