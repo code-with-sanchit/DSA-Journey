@@ -35,4 +35,29 @@ class PascalsTraingle {
         }
         return tri;
     }
+
+    // Optimal: compute each row entry in O(1) from previous value in same row
+    static List<List<Integer>> generateOptimal(int numRows) {
+        List<List<Integer>> tri = new ArrayList<>();
+        if (numRows <= 0) {
+            return tri;
+        }
+        for (int r = 0; r < numRows; r++) {
+            List<Integer> row = new ArrayList<>();
+            long val = 1;
+            row.add(1);
+            for (int c = 1; c <= r; c++) {
+                val = val * (r - c + 1) / c;
+                row.add((int) val);
+            }
+            tri.add(row);
+        }
+        return tri;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(generateBrute(5));
+        System.out.println(generateOptimal(6));
+        System.out.println(generateOptimal(0));
+    }
 }
