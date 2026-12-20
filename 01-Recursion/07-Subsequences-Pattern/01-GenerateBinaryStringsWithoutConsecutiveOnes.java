@@ -38,4 +38,36 @@ class GenerateBinaryStringsWithoutConsecutiveOnes {
         genAll(n, new StringBuilder(), res);
         return res;
     }
+
+    // Optimal: skip adding '1' right after another '1'
+    static void genPruned(int n, char prev, StringBuilder sb, List<String> res) {
+        if (sb.length() == n) {
+            res.add(sb.toString());
+            return;
+        }
+        sb.append('0');
+        genPruned(n, '0', sb, res);
+        sb.deleteCharAt(sb.length() - 1);
+
+        if (prev != '1') {
+            sb.append('1');
+            genPruned(n, '1', sb, res);
+            sb.deleteCharAt(sb.length() - 1);
+        }
+    }
+
+    static List<String> generateOptimal(int n) {
+        List<String> res = new ArrayList<>();
+        if (n <= 0) {
+            return res;
+        }
+        genPruned(n, '0', new StringBuilder(), res);
+        return res;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("n=3 brute: " + generateBrute(3));
+        System.out.println("n=3 opt: " + generateOptimal(3));
+        System.out.println("n=4 opt: " + generateOptimal(4));
+    }
 }
