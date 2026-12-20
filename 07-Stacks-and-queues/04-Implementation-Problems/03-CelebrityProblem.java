@@ -26,4 +26,28 @@ class CelebrityProblem {
         }
         return -1;
     }
+
+    // Optimal: two pointers narrow to one candidate, then verify in O(N)
+    static int celebrityOptimal(int[][] m) {
+        if (m == null || m.length == 0) return -1;
+        int n = m.length;
+        int top = 0, bottom = n - 1;
+        while (top < bottom) {
+            if (m[top][bottom] == 1) top++;
+            else bottom--;
+        }
+        int cand = top;
+        for (int i = 0; i < n; i++) {
+            if (i == cand) continue;
+            if (m[cand][i] == 1 || m[i][cand] == 0) return -1;
+        }
+        return cand;
+    }
+
+    public static void main(String[] args) {
+        int[][] m1 = {{0, 1, 0}, {0, 0, 0}, {0, 1, 0}};
+        System.out.println(celebrityBrute(m1));
+        System.out.println(celebrityOptimal(m1));
+        System.out.println(celebrityOptimal(new int[][]{{0, 1}, {1, 0}}));
+    }
 }
