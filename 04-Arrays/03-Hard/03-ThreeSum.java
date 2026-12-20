@@ -58,4 +58,43 @@ class ThreeSum {
         }
         return new ArrayList<>(res);
     }
+
+    // Optimal: sort then use two pointers skipping duplicates
+    static List<List<Integer>> threeSumOptimal(int[] arr) {
+        List<List<Integer>> res = new ArrayList<>();
+        if (arr == null || arr.length < 3) {
+            return res;
+        }
+        int[] a = Arrays.copyOf(arr, arr.length);
+        Arrays.sort(a);
+        int n = a.length;
+        for (int i = 0; i < n - 2; i++) {
+            if (i > 0 && a[i] == a[i - 1]) {
+                continue;
+            }
+            int l = i + 1, r = n - 1;
+            while (l < r) {
+                long sum = (long) a[i] + a[l] + a[r];
+                if (sum == 0) {
+                    res.add(Arrays.asList(a[i], a[l], a[r]));
+                    l++;
+                    r--;
+                    while (l < r && a[l] == a[l - 1]) l++;
+                    while (l < r && a[r] == a[r + 1]) r--;
+                } else if (sum < 0) {
+                    l++;
+                } else {
+                    r--;
+                }
+            }
+        }
+        return res;
+    }
+
+    public static void main(String[] args) {
+        int[] a = {-1, 0, 1, 2, -1, -4};
+        System.out.println("brute: " + threeSumBrute(a));
+        System.out.println("better: " + threeSumBetter(a));
+        System.out.println("optimal: " + threeSumOptimal(a));
+    }
 }
