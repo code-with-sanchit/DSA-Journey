@@ -47,4 +47,22 @@ class DeleteMiddleNode {
         cur.next = cur.next.next;
         return head;
     }
+
+    // Optimal: start fast at head.next.next so slow lands before middle
+    static Node deleteMidOptimal(Node head) {
+        if (head == null || head.next == null) return null;
+        Node slow = head, fast = head.next.next;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        slow.next = slow.next.next;
+        return head;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(toStr(deleteMidBrute(fromArray(new int[]{1, 3, 4, 7, 1, 2, 6}))));
+        System.out.println(toStr(deleteMidOptimal(fromArray(new int[]{1, 2, 3, 4}))));
+        System.out.println(toStr(deleteMidOptimal(fromArray(new int[]{1}))));
+    }
 }
