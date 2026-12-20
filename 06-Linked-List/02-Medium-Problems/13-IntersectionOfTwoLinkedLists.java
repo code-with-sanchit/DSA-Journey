@@ -49,4 +49,23 @@ class IntersectionOfTwoLinkedLists {
         }
         return null;
     }
+
+    // Better: align longer list head by length difference
+    static int length(Node h) {
+        int len = 0;
+        for (Node c = h; c != null; c = c.next) len++;
+        return len;
+    }
+
+    static Node intersectBetter(Node a, Node b) {
+        int l1 = length(a), l2 = length(b);
+        while (l1 > l2) { a = a.next; l1--; }
+        while (l2 > l1) { b = b.next; l2--; }
+        while (a != null && b != null) {
+            if (a == b) return a;
+            a = a.next;
+            b = b.next;
+        }
+        return null;
+    }
 }
