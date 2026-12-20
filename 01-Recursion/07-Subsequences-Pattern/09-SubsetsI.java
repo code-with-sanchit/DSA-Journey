@@ -33,4 +33,30 @@ class SubsetsI {
         Collections.sort(res);
         return res;
     }
+
+    // Optimal: recursive pick/not-pick carries running sum directly
+    static void helper(int[] arr, int idx, int sum, List<Integer> res) {
+        if (idx == arr.length) {
+            res.add(sum);
+            return;
+        }
+        helper(arr, idx + 1, sum + arr[idx], res);
+        helper(arr, idx + 1, sum, res);
+    }
+
+    static List<Integer> subsetSumsOptimal(int[] arr) {
+        List<Integer> res = new ArrayList<>();
+        if (arr == null) {
+            return res;
+        }
+        helper(arr, 0, 0, res);
+        Collections.sort(res);
+        return res;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(subsetSumsBrute(new int[]{2, 3}));
+        System.out.println(subsetSumsOptimal(new int[]{5, 2, 1}));
+        System.out.println(subsetSumsOptimal(new int[0]));
+    }
 }
