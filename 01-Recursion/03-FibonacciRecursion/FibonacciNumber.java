@@ -42,4 +42,28 @@ class FibonacciNumber {
         Arrays.fill(dp, -1);
         return fibMemoHelper(n, dp);
     }
+
+    // Optimal: keep only previous two values
+    static int fibOptimal(int n) {
+        if (n < 0) {
+            return -1;
+        }
+        if (n <= 1) {
+            return n;
+        }
+        int prev2 = 0;
+        int prev1 = 1;
+        for (int i = 2; i <= n; i++) {
+            int cur = prev1 + prev2;
+            prev2 = prev1;
+            prev1 = cur;
+        }
+        return prev1;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("brute fib(6): " + fibBrute(6));
+        System.out.println("better fib(10): " + fibBetter(10));
+        System.out.println("optimal fib(10): " + fibOptimal(10));
+    }
 }
