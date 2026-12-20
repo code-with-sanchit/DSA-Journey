@@ -20,4 +20,21 @@ class KthSmallestElementInArray {
         Arrays.sort(copy);
         return copy[k - 1];
     }
+
+    // Optimal (heap): maintain max-heap of k smallest seen elements
+    static int kthHeap(int[] arr, int k) {
+        if (arr == null || k <= 0 || k > arr.length) return -1;
+        PriorityQueue<Integer> maxH = new PriorityQueue<>(Collections.reverseOrder());
+        for (int num : arr) {
+            maxH.offer(num);
+            if (maxH.size() > k) maxH.poll();
+        }
+        return maxH.peek();
+    }
+
+    public static void main(String[] args) {
+        System.out.println(kthBrute(new int[]{7, 10, 4, 3, 20, 15}, 3));
+        System.out.println(kthHeap(new int[]{7, 10, 4, 20, 15}, 4));
+        System.out.println(kthHeap(new int[]{1, 2}, 5));
+    }
 }
