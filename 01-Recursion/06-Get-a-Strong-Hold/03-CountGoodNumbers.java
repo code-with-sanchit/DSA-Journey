@@ -22,4 +22,33 @@ class CountGoodNumbers {
         }
         return (int) ans;
     }
+
+    // Optimal: fast modular exponentiation for 5^even * 4^odd
+    static long modPow(long base, long exp) {
+        long res = 1;
+        base %= MOD;
+        while (exp > 0) {
+            if ((exp & 1L) == 1L) {
+                res = (res * base) % MOD;
+            }
+            base = (base * base) % MOD;
+            exp >>= 1;
+        }
+        return res;
+    }
+
+    static int countOptimal(long n) {
+        if (n <= 0) {
+            return 0;
+        }
+        long evenCount = (n + 1) / 2;
+        long oddCount = n / 2;
+        return (int) ((modPow(5, evenCount) * modPow(4, oddCount)) % MOD);
+    }
+
+    public static void main(String[] args) {
+        System.out.println("n=1 brute: " + countBrute(1));
+        System.out.println("n=4 opt: " + countOptimal(4));
+        System.out.println("n=50 opt: " + countOptimal(50));
+    }
 }
