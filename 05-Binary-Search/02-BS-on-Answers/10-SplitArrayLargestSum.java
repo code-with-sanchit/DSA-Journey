@@ -38,4 +38,33 @@ class SplitArrayLargestSum {
         }
         return (int) high;
     }
+
+    // Optimal: binary search over [maxElement..totalSum]
+    static int splitOptimal(int[] arr, int k) {
+        if (arr == null || k <= 0 || k > arr.length) {
+            return -1;
+        }
+        long low = 0, high = 0;
+        for (int num : arr) {
+            low = Math.max(low, num);
+            high += num;
+        }
+        long ans = high;
+        while (low <= high) {
+            long mid = low + (high - low) / 2;
+            if (countParts(arr, mid) <= k) {
+                ans = mid;
+                high = mid - 1;
+            } else {
+                low = mid + 1;
+            }
+        }
+        return (int) ans;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(splitBrute(new int[]{7, 2, 5, 10, 8}, 2));
+        System.out.println(splitOptimal(new int[]{1, 2, 3, 4, 5}, 2));
+        System.out.println(splitOptimal(new int[]{1, 4, 4}, 3));
+    }
 }
