@@ -46,4 +46,48 @@ class TwoSumInBST {
         }
         return false;
     }
+
+    // Optimal: ascending and descending BST iterators achieve O(H) space
+    static class Iter {
+        private final Stack<Node> st = new Stack<>();
+        private final boolean reverse;
+
+        Iter(Node root, boolean reverse) {
+            this.reverse = reverse;
+            pushAll(root);
+        }
+
+        private void pushAll(Node n) {
+            while (n != null) {
+                st.push(n);
+                n = reverse ? n.right : n.left;
+            }
+        }
+
+        int next() {
+            Node cur = st.pop();
+            pushAll(reverse ? cur.left : cur.right);
+            return cur.val;
+        }
+    }
+
+    static boolean findOptimal(Node root, int k) {
+        if (root == null) return false;
+        Iter left = new Iter(root, false), right = new Iter(root, true);
+        int i = left.next(), j = right.next();
+        while (i < j) {
+            int sum = i + j;
+            if (sum == k) return true;
+            if (sum < k) i = left.next();
+            else j = right.next();
+        }
+        return false;
+    }
+
+    public static void main(String[] args) {
+        Node r = sampleBST();
+        System.out.println(findBrute(r, 16));
+        System.out.println(findOptimal(r, 18));
+        System.out.println(findOptimal(r, 99));
+    }
 }
