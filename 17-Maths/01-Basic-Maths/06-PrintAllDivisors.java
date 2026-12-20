@@ -20,4 +20,24 @@ class PrintAllDivisors {
         for (int i = 1; i <= n; i++) if (n % i == 0) res.add(i);
         return res;
     }
+
+    // Optimal: iterate up to sqrt(n) adding both i and n/i
+    static List<Integer> divisorsOptimal(int n) {
+        List<Integer> res = new ArrayList<>();
+        if (n <= 0) return res;
+        for (int i = 1; (long) i * i <= n; i++) {
+            if (n % i == 0) {
+                res.add(i);
+                if (i != n / i) res.add(n / i);
+            }
+        }
+        Collections.sort(res);
+        return res;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(divisorsBrute(12));
+        System.out.println(divisorsOptimal(36));
+        System.out.println(divisorsOptimal(13));
+    }
 }
