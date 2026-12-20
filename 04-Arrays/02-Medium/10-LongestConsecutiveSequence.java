@@ -39,4 +39,27 @@ class LongestConsecutiveSequence {
         }
         return best;
     }
+
+    // Better: sort a copy and count adjacent consecutive steps
+    static int longestBetter(int[] arr) {
+        if (arr == null || arr.length == 0) {
+            return 0;
+        }
+        int[] copy = Arrays.copyOf(arr, arr.length);
+        Arrays.sort(copy);
+        int best = 1;
+        int cur = 1;
+        for (int i = 1; i < copy.length; i++) {
+            if (copy[i] == copy[i - 1]) {
+                continue;
+            }
+            if (copy[i] == copy[i - 1] + 1) {
+                cur++;
+            } else {
+                cur = 1;
+            }
+            best = Math.max(best, cur);
+        }
+        return best;
+    }
 }
