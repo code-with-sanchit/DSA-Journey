@@ -50,4 +50,31 @@ class LongestSubarraywithSumKPositives {
         }
         return best;
     }
+
+    // Optimal (non-negatives): shrink window from left when sum exceeds k
+    static int longestOptimal(int[] arr, int k) {
+        if (arr == null || arr.length == 0 || k < 0) {
+            return 0;
+        }
+        int left = 0;
+        long sum = 0;
+        int best = 0;
+        for (int right = 0; right < arr.length; right++) {
+            sum += arr[right];
+            while (left <= right && sum > k) {
+                sum -= arr[left++];
+            }
+            if (sum == k) {
+                best = Math.max(best, right - left + 1);
+            }
+        }
+        return best;
+    }
+
+    public static void main(String[] args) {
+        int[] a = {1, 2, 3, 1, 1, 1, 1, 4, 2, 3};
+        System.out.println("brute: " + longestBrute(a, 3));
+        System.out.println("better: " + longestBetter(a, 3));
+        System.out.println("optimal: " + longestOptimal(new int[]{2, 0, 0, 3}, 3));
+    }
 }
