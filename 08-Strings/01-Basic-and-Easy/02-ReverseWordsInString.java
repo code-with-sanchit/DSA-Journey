@@ -22,4 +22,26 @@ class ReverseWordsInString {
         }
         return sb.toString();
     }
+
+    // Optimal: scan from right skipping extra spaces without regex allocation
+    static String reverseOptimal(String s) {
+        if (s == null || s.isEmpty()) return "";
+        StringBuilder sb = new StringBuilder();
+        int i = s.length() - 1;
+        while (i >= 0) {
+            while (i >= 0 && s.charAt(i) == ' ') i--;
+            if (i < 0) break;
+            int end = i;
+            while (i >= 0 && s.charAt(i) != ' ') i--;
+            if (sb.length() > 0) sb.append(' ');
+            sb.append(s, i + 1, end + 1);
+        }
+        return sb.toString();
+    }
+
+    public static void main(String[] args) {
+        System.out.println(reverseBrute("the sky is blue"));
+        System.out.println(reverseOptimal("  hello   world  "));
+        System.out.println(reverseOptimal("a good   example"));
+    }
 }
