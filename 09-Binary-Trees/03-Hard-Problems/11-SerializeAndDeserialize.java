@@ -43,4 +43,36 @@ class SerializeAndDeserialize {
         }
         return sb.toString();
     }
+
+    // Deserialize back to binary tree using BFS queue
+    static Node deserialize(String data) {
+        if (data == null || data.isEmpty()) return null;
+        String[] parts = data.split(",");
+        Node root = new Node(Integer.parseInt(parts[0]));
+        Queue<Node> q = new LinkedList<>();
+        q.offer(root);
+        int i = 1;
+        while (!q.isEmpty() && i < parts.length) {
+            Node parent = q.poll();
+            if (!parts[i].equals("#")) {
+                parent.left = new Node(Integer.parseInt(parts[i]));
+                q.offer(parent.left);
+            }
+            i++;
+            if (i < parts.length && !parts[i].equals("#")) {
+                parent.right = new Node(Integer.parseInt(parts[i]));
+                q.offer(parent.right);
+            }
+            i++;
+        }
+        return root;
+    }
+
+    public static void main(String[] args) {
+        String s = serialize(sampleTree());
+        System.out.println(s);
+        Node rebuilt = deserialize(s);
+        System.out.println(serialize(rebuilt).equals(s));
+        System.out.println(deserialize(""));
+    }
 }
