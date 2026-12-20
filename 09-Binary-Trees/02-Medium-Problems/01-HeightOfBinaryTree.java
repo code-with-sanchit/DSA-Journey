@@ -30,4 +30,28 @@ class HeightOfBinaryTree {
         if (root == null) return 0;
         return 1 + Math.max(heightRec(root.left), heightRec(root.right));
     }
+
+    // Iterative BFS counting total levels
+    static int heightBFS(Node root) {
+        if (root == null) return 0;
+        Queue<Node> q = new LinkedList<>();
+        q.offer(root);
+        int depth = 0;
+        while (!q.isEmpty()) {
+            int sz = q.size();
+            for (int i = 0; i < sz; i++) {
+                Node cur = q.poll();
+                if (cur.left != null) q.offer(cur.left);
+                if (cur.right != null) q.offer(cur.right);
+            }
+            depth++;
+        }
+        return depth;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(heightRec(sampleTree()));
+        System.out.println(heightBFS(new Node(1, new Node(2, new Node(3), null), null)));
+        System.out.println(heightBFS(null));
+    }
 }
