@@ -32,4 +32,29 @@ class SetMatrixZeroes {
             }
         }
     }
+
+    // Better: separate row and column boolean arrays
+    static void setZeroesBetter(int[][] mat) {
+        if (mat == null || mat.length == 0) {
+            return;
+        }
+        int m = mat.length, n = mat[0].length;
+        boolean[] rowZero = new boolean[m];
+        boolean[] colZero = new boolean[n];
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                if (mat[i][j] == 0) {
+                    rowZero[i] = true;
+                    colZero[j] = true;
+                }
+            }
+        }
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                if (rowZero[i] || colZero[j]) {
+                    mat[i][j] = 0;
+                }
+            }
+        }
+    }
 }
