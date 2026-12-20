@@ -17,4 +17,22 @@ class CheckPalindromeString {
         StringBuilder rev = new StringBuilder(s).reverse();
         return s.equals(rev.toString());
     }
+
+    // Better: recursive check moving inward from both ends
+    static boolean helper(String s, int left, int right) {
+        if (left >= right) {
+            return true;
+        }
+        if (s.charAt(left) != s.charAt(right)) {
+            return false;
+        }
+        return helper(s, left + 1, right - 1);
+    }
+
+    static boolean isPalindromeRecursive(String s) {
+        if (s == null) {
+            return false;
+        }
+        return helper(s, 0, s.length() - 1);
+    }
 }
