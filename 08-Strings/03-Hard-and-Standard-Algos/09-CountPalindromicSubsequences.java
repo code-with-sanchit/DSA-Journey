@@ -22,4 +22,25 @@ class CountPalindromicSubsequences {
         }
         return (rec(s, i + 1, j) + rec(s, i, j - 1) - rec(s, i + 1, j - 1) + MOD) % MOD;
     }
+
+    // Better: memoized recursion
+    static long memo(String s, int i, int j, long[][] dp) {
+        if (i > j) return 0;
+        if (i == j) return 1;
+        if (dp[i][j] != -1) return dp[i][j];
+        if (s.charAt(i) == s.charAt(j)) {
+            dp[i][j] = (1 + memo(s, i + 1, j, dp) + memo(s, i, j - 1, dp)) % MOD;
+        } else {
+            dp[i][j] = (memo(s, i + 1, j, dp) + memo(s, i, j - 1, dp) - memo(s, i + 1, j - 1, dp) + MOD) % MOD;
+        }
+        return dp[i][j];
+    }
+
+    static long countBetter(String s) {
+        if (s == null || s.isEmpty()) return 0;
+        int n = s.length();
+        long[][] dp = new long[n][n];
+        for (long[] row : dp) Arrays.fill(row, -1);
+        return memo(s, 0, n - 1, dp);
+    }
 }
