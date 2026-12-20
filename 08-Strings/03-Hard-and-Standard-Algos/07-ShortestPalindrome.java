@@ -25,4 +25,30 @@ class ShortestPalindrome {
         String suffix = s.substring(end + 1);
         return new StringBuilder(suffix).reverse().append(s).toString();
     }
+
+    // Optimal: LPS end of (s + '#' + reverse(s)) gives longest palindromic prefix
+    static String shortestOptimal(String s) {
+        if (s == null || s.length() <= 1) return s == null ? "" : s;
+        String rev = new StringBuilder(s).reverse().toString();
+        String combined = s + "#" + rev;
+        int[] lps = new int[combined.length()];
+        for (int i = 1, len = 0; i < combined.length(); ) {
+            if (combined.charAt(i) == combined.charAt(len)) {
+                lps[i++] = ++len;
+            } else if (len > 0) {
+                len = lps[len - 1];
+            } else {
+                lps[i++] = 0;
+            }
+        }
+        int palLen = lps[combined.length() - 1];
+        String add = new StringBuilder(s.substring(palLen)).reverse().toString();
+        return add + s;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(shortestBrute("aacecaaa"));
+        System.out.println(shortestOptimal("abcd"));
+        System.out.println(shortestOptimal("aba"));
+    }
 }
