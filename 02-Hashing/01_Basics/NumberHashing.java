@@ -39,4 +39,24 @@ class NumberHashing {
         }
         return freq;
     }
+
+    // Optimal (unbounded keys): HashMap handles large and negative values
+    static Map<Integer, Integer> buildMap(int[] arr) {
+        Map<Integer, Integer> map = new HashMap<>();
+        if (arr == null) {
+            return map;
+        }
+        for (int num : arr) {
+            map.put(num, map.getOrDefault(num, 0) + 1);
+        }
+        return map;
+    }
+
+    public static void main(String[] args) {
+        int[] arr = {1, 3, 2, 1, 3, 3, 12};
+        System.out.println("brute 3: " + queryBrute(arr, 3));
+        int[] table = buildTable(arr, 15);
+        System.out.println("table 1: " + table[1]);
+        System.out.println("map 12: " + buildMap(arr).getOrDefault(12, 0));
+    }
 }
