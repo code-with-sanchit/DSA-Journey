@@ -16,4 +16,21 @@ class PrintNumbersNto1 {
         }
         System.out.println();
     }
+
+    // Optimal: print before making the recursive call
+    static void printRecursive(int n) {
+        if (n <= 0) {
+            return;
+        }
+        System.out.print(n + " ");
+        printRecursive(n - 1);
+    }
+
+    public static void main(String[] args) {
+        printLoop(5);
+        printRecursive(5);
+        System.out.println();
+        printRecursive(0);
+        System.out.println();
+    }
 }
