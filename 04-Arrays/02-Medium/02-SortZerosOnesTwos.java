@@ -1,0 +1,21 @@
+/**
+ * Problem: Sort an array containing only 0s, 1s, and 2s in place
+ * Difficulty: Medium
+ * Pattern: Dutch National Flag (Three Pointers)
+ * Approach: Library sort as brute, count 0/1/2 frequencies as better, three-way partition in one pass as optimal.
+ * TC: O(N log N) brute, O(N) better/optimal
+ * SC: O(1)
+ */
+
+import java.util.Arrays;
+
+class SortZerosOnesTwos {
+
+    // Brute: built-in sort
+    static void sortBrute(int[] arr) {
+        if (arr == null || arr.length <= 1) {
+            return;
+        }
+        Arrays.sort(arr);
+    }
+}
