@@ -42,4 +42,15 @@ class ConvertArrayToLinkedList {
         if (arr == null || idx >= arr.length) return null;
         return new Node(arr[idx], buildRec(arr, idx + 1));
     }
+
+    // Optimal (iterative): keeps mover at current tail
+    static Node buildIter(int[] arr) {
+        return fromArray(arr);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(toStr(buildRec(new int[]{1, 2, 3, 4}, 0)));
+        System.out.println(toStr(buildIter(new int[]{5, 10, 15})));
+        System.out.println(toStr(buildIter(new int[0])));
+    }
 }
