@@ -23,4 +23,23 @@ class CheckIfArraySorted {
         }
         return true;
     }
+
+    // Optimal: verify each adjacent pair is non-decreasing
+    static boolean isSortedOptimal(int[] arr) {
+        if (arr == null || arr.length <= 1) {
+            return true;
+        }
+        for (int i = 1; i < arr.length; i++) {
+            if (arr[i] < arr[i - 1]) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isSortedBrute(new int[]{1, 2, 2, 4}));
+        System.out.println(isSortedOptimal(new int[]{5, 4, 6, 7}));
+        System.out.println(isSortedOptimal(new int[]{42}));
+    }
 }
