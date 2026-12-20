@@ -57,4 +57,24 @@ class ReverseDLL {
         }
         return head;
     }
+
+    // Optimal: swap prev and next links on every node in one pass
+    static DNode reverseOptimal(DNode head) {
+        if (head == null || head.next == null) return head;
+        DNode cur = head;
+        DNode last = null;
+        while (cur != null) {
+            last = cur.prev;
+            cur.prev = cur.next;
+            cur.next = last;
+            cur = cur.prev;
+        }
+        return last.prev;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(toStr(reverseBrute(fromArray(new int[]{1, 2, 3, 4}))));
+        System.out.println(toStr(reverseOptimal(fromArray(new int[]{10, 20, 30}))));
+        System.out.println(toStr(reverseOptimal(fromArray(new int[]{5}))));
+    }
 }
