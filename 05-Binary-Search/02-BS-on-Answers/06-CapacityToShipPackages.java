@@ -37,4 +37,33 @@ class CapacityToShipPackages {
         }
         return high;
     }
+
+    // Optimal: binary search over [maxWeight..totalWeight]
+    static int shipOptimal(int[] weights, int days) {
+        if (weights == null || weights.length == 0 || days <= 0) {
+            return -1;
+        }
+        int low = 0, high = 0;
+        for (int w : weights) {
+            low = Math.max(low, w);
+            high += w;
+        }
+        int ans = high;
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+            if (daysNeeded(weights, mid) <= days) {
+                ans = mid;
+                high = mid - 1;
+            } else {
+                low = mid + 1;
+            }
+        }
+        return ans;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(shipBrute(new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10}, 5));
+        System.out.println(shipOptimal(new int[]{3, 2, 2, 4, 1, 4}, 3));
+        System.out.println(shipOptimal(new int[]{1, 2, 3, 1, 1}, 4));
+    }
 }
