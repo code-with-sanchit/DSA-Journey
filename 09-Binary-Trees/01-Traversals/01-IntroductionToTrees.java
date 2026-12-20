@@ -16,4 +16,16 @@ class IntroductionToTrees {
         for (int i = 1; i < level; i++) ans *= 2;
         return ans;
     }
+
+    // Optimal: bit shift computes 2^(level - 1) directly
+    static long maxNodesOptimal(int level) {
+        if (level <= 0) return 0;
+        return 1L << (level - 1);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(maxNodesBrute(5));
+        System.out.println(maxNodesOptimal(1));
+        System.out.println(maxNodesOptimal(10));
+    }
 }
