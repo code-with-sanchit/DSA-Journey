@@ -28,4 +28,18 @@ class SumOfFirstNNumbers {
         }
         return n + sumRecursive(n - 1);
     }
+
+    // Optimal: closed form formula
+    static long sumFormula(int n) {
+        if (n <= 0) {
+            return 0;
+        }
+        return (long) n * (n + 1) / 2;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(sumLoop(5));
+        System.out.println(sumRecursive(5));
+        System.out.println(sumFormula(10));
+    }
 }
