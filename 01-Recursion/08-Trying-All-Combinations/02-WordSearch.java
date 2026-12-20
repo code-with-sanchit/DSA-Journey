@@ -45,4 +45,50 @@ class WordSearch {
         }
         return false;
     }
+
+    // Optimal: mark visited cell temporarily in place to avoid extra matrix
+    static boolean dfsInPlace(char[][] board, String word, int r, int c, int idx) {
+        if (idx == word.length()) {
+            return true;
+        }
+        if (r < 0 || c < 0 || r >= board.length || c >= board[0].length) {
+            return false;
+        }
+        if (board[r][c] != word.charAt(idx)) {
+            return false;
+        }
+        char saved = board[r][c];
+        board[r][c] = '#';
+        boolean found = dfsInPlace(board, word, r + 1, c, idx + 1)
+                || dfsInPlace(board, word, r - 1, c, idx + 1)
+                || dfsInPlace(board, word, r, c + 1, idx + 1)
+                || dfsInPlace(board, word, r, c - 1, idx + 1);
+        board[r][c] = saved;
+        return found;
+    }
+
+    static boolean existOptimal(char[][] board, String word) {
+        if (board == null || board.length == 0 || word == null || word.isEmpty()) {
+            return false;
+        }
+        for (int i = 0; i < board.length; i++) {
+            for (int j = 0; j < board[0].length; j++) {
+                if (dfsInPlace(board, word, i, j, 0)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public static void main(String[] args) {
+        char[][] board = {
+            {'A', 'B', 'C', 'E'},
+            {'S', 'F', 'C', 'S'},
+            {'A', 'D', 'E', 'E'}
+        };
+        System.out.println("ABCCED: " + existVisited(board, "ABCCED"));
+        System.out.println("SEE: " + existOptimal(board, "SEE"));
+        System.out.println("ABCB: " + existOptimal(board, "ABCB"));
+    }
 }
