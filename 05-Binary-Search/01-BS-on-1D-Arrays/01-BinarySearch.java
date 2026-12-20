@@ -21,4 +21,22 @@ class BinarySearch {
         }
         return -1;
     }
+
+    // Better: recursive binary search
+    static int searchRec(int[] arr, int low, int high, int target) {
+        if (low > high) {
+            return -1;
+        }
+        int mid = low + (high - low) / 2;
+        if (arr[mid] == target) return mid;
+        if (arr[mid] < target) return searchRec(arr, mid + 1, high, target);
+        return searchRec(arr, low, mid - 1, target);
+    }
+
+    static int searchBetter(int[] arr, int target) {
+        if (arr == null || arr.length == 0) {
+            return -1;
+        }
+        return searchRec(arr, 0, arr.length - 1, target);
+    }
 }
