@@ -52,4 +52,31 @@ class LengthOfLoop {
         }
         return 0;
     }
+
+    // Optimal: walk around cycle once from meeting node
+    static int loopLengthOptimal(Node head) {
+        Node slow = head, fast = head;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+            if (slow == fast) {
+                int len = 1;
+                fast = fast.next;
+                while (fast != slow) {
+                    fast = fast.next;
+                    len++;
+                }
+                return len;
+            }
+        }
+        return 0;
+    }
+
+    public static void main(String[] args) {
+        Node a = fromArray(new int[]{1, 2, 3, 4, 5});
+        a.next.next.next.next.next = a.next.next;
+        System.out.println(loopLengthBrute(a));
+        System.out.println(loopLengthOptimal(a));
+        System.out.println(loopLengthOptimal(fromArray(new int[]{1, 2, 3})));
+    }
 }
