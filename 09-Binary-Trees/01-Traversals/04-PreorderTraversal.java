@@ -39,4 +39,26 @@ class PreorderTraversal {
         dfs(root, res);
         return res;
     }
+
+    // Iterative preorder using explicit stack
+    static List<Integer> preorderIter(Node root) {
+        List<Integer> res = new ArrayList<>();
+        if (root == null) return res;
+        Stack<Node> st = new Stack<>();
+        st.push(root);
+        while (!st.isEmpty()) {
+            Node cur = st.pop();
+            res.add(cur.val);
+            if (cur.right != null) st.push(cur.right);
+            if (cur.left != null) st.push(cur.left);
+        }
+        return res;
+    }
+
+    public static void main(String[] args) {
+        Node root = sampleTree();
+        System.out.println(preorderRec(root));
+        System.out.println(preorderIter(root));
+        System.out.println(preorderIter(null));
+    }
 }
