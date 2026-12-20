@@ -19,4 +19,15 @@ class KthLargestElementInArray {
         Arrays.sort(copy);
         return copy[copy.length - k];
     }
+
+    // Better: keep a min-heap of the k largest values seen
+    static int kthHeap(int[] arr, int k) {
+        if (arr == null || k <= 0 || k > arr.length) return -1;
+        PriorityQueue<Integer> minH = new PriorityQueue<>();
+        for (int num : arr) {
+            minH.offer(num);
+            if (minH.size() > k) minH.poll();
+        }
+        return minH.peek();
+    }
 }
