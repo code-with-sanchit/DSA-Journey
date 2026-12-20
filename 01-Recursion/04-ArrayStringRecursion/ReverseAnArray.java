@@ -41,4 +41,34 @@ class ReverseAnArray {
         }
         reverseRecHelper(arr, 0, arr.length - 1);
     }
+
+    // Optimal: in-place two pointers loop
+    static void reverseOptimal(int[] arr) {
+        if (arr == null || arr.length <= 1) {
+            return;
+        }
+        int left = 0;
+        int right = arr.length - 1;
+        while (left < right) {
+            int temp = arr[left];
+            arr[left] = arr[right];
+            arr[right] = temp;
+            left++;
+            right--;
+        }
+    }
+
+    public static void main(String[] args) {
+        int[] a = {1, 2, 3, 4, 5};
+        reverseBrute(a);
+        System.out.println(Arrays.toString(a));
+
+        int[] b = {10, 20, 30, 40};
+        reverseRecursive(b);
+        System.out.println(Arrays.toString(b));
+
+        int[] c = {7, 8, 9};
+        reverseOptimal(c);
+        System.out.println(Arrays.toString(c));
+    }
 }
