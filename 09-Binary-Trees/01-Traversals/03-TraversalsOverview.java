@@ -47,4 +47,28 @@ class TraversalsOverview {
         postorder(r.right, out);
         out.add(r.val);
     }
+
+    // Level-order BFS traversal
+    static List<Integer> levelOrder(Node root) {
+        List<Integer> out = new ArrayList<>();
+        if (root == null) return out;
+        Queue<Node> q = new LinkedList<>();
+        q.offer(root);
+        while (!q.isEmpty()) {
+            Node cur = q.poll();
+            out.add(cur.val);
+            if (cur.left != null) q.offer(cur.left);
+            if (cur.right != null) q.offer(cur.right);
+        }
+        return out;
+    }
+
+    public static void main(String[] args) {
+        Node root = sampleTree();
+        List<Integer> pre = new ArrayList<>(), in = new ArrayList<>(), post = new ArrayList<>();
+        preorder(root, pre); inorder(root, in); postorder(root, post);
+        System.out.println("pre: " + pre + " in: " + in);
+        System.out.println("post: " + post);
+        System.out.println("level: " + levelOrder(root));
+    }
 }
