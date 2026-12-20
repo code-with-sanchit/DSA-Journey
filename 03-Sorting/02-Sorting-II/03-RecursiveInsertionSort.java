@@ -26,4 +26,33 @@ class RecursiveInsertionSort {
             j--;
         }
     }
+
+    // Optimal: insert last element by shifting right instead of swapping
+    static void sort(int[] arr, int n) {
+        if (n <= 1) {
+            return;
+        }
+        sort(arr, n - 1);
+        int key = arr[n - 1];
+        int j = n - 2;
+        while (j >= 0 && arr[j] > key) {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        arr[j + 1] = key;
+    }
+
+    public static void main(String[] args) {
+        int[] a = {13, 46, 24, 52, 20, 9};
+        sortSwap(a, a.length);
+        System.out.println(Arrays.toString(a));
+
+        int[] b = {9, 4, 7, 6, 3, 1, 5};
+        sort(b, b.length);
+        System.out.println(Arrays.toString(b));
+
+        int[] c = {2};
+        sort(c, c.length);
+        System.out.println(Arrays.toString(c));
+    }
 }
