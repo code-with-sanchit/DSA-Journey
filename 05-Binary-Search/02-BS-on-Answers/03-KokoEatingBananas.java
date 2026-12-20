@@ -36,4 +36,28 @@ class KokoEatingBananas {
         }
         return -1;
     }
+
+    // Optimal: binary search smallest feasible speed in [1..maxPile]
+    static int minSpeedOptimal(int[] piles, int h) {
+        if (piles == null || piles.length == 0 || h < piles.length) {
+            return -1;
+        }
+        int low = 1, high = maxVal(piles), ans = high;
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+            if (hoursNeeded(piles, mid) <= h) {
+                ans = mid;
+                high = mid - 1;
+            } else {
+                low = mid + 1;
+            }
+        }
+        return ans;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(minSpeedBrute(new int[]{3, 6, 7, 11}, 8));
+        System.out.println(minSpeedOptimal(new int[]{30, 11, 23, 4, 20}, 5));
+        System.out.println(minSpeedOptimal(new int[]{30, 11, 23, 4, 20}, 6));
+    }
 }
