@@ -23,4 +23,40 @@ class RowWithMaximumOnes {
         }
         return bestRow;
     }
+
+    // Optimal: binary search first occurrence of 1 in each sorted row
+    static int firstOne(int[] row) {
+        int low = 0, high = row.length - 1, ans = row.length;
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+            if (row[mid] == 1) {
+                ans = mid;
+                high = mid - 1;
+            } else {
+                low = mid + 1;
+            }
+        }
+        return ans;
+    }
+
+    static int rowMaxOnesOptimal(int[][] mat) {
+        if (mat == null || mat.length == 0 || mat[0].length == 0) return -1;
+        int cols = mat[0].length;
+        int maxCnt = 0, bestRow = -1;
+        for (int r = 0; r < mat.length; r++) {
+            int cnt = cols - firstOne(mat[r]);
+            if (cnt > maxCnt) {
+                maxCnt = cnt;
+                bestRow = r;
+            }
+        }
+        return bestRow;
+    }
+
+    public static void main(String[] args) {
+        int[][] m1 = {{0, 1, 1, 1}, {0, 0, 1, 1}, {1, 1, 1, 1}, {0, 0, 0, 0}};
+        System.out.println(rowMaxOnesBrute(m1));
+        System.out.println(rowMaxOnesOptimal(m1));
+        System.out.println(rowMaxOnesOptimal(new int[][]{{0, 0}, {0, 0}}));
+    }
 }
