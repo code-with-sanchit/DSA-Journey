@@ -39,4 +39,28 @@ class FourSum {
         }
         return new ArrayList<>(set);
     }
+
+    // Better: fix i, j and use HashSet to match the remaining two values
+    static List<List<Integer>> fourSumBetter(int[] arr, int target) {
+        if (arr == null || arr.length < 4) {
+            return new ArrayList<>();
+        }
+        Set<List<Integer>> set = new HashSet<>();
+        int n = arr.length;
+        for (int i = 0; i < n; i++) {
+            for (int j = i + 1; j < n; j++) {
+                Set<Long> seen = new HashSet<>();
+                for (int k = j + 1; k < n; k++) {
+                    long fourth = (long) target - arr[i] - arr[j] - arr[k];
+                    if (seen.contains(fourth)) {
+                        List<Integer> q = Arrays.asList(arr[i], arr[j], arr[k], (int) fourth);
+                        Collections.sort(q);
+                        set.add(q);
+                    }
+                    seen.add((long) arr[k]);
+                }
+            }
+        }
+        return new ArrayList<>(set);
+    }
 }
