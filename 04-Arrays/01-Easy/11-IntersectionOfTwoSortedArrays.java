@@ -55,4 +55,33 @@ class IntersectionOfTwoSortedArrays {
         }
         return res;
     }
+
+    // Optimal: two pointers advance together on sorted arrays
+    static List<Integer> intersectionOptimal(int[] a, int[] b) {
+        List<Integer> res = new ArrayList<>();
+        if (a == null || b == null) {
+            return res;
+        }
+        int i = 0, j = 0;
+        while (i < a.length && j < b.length) {
+            if (a[i] < b[j]) {
+                i++;
+            } else if (a[i] > b[j]) {
+                j++;
+            } else {
+                res.add(a[i]);
+                i++;
+                j++;
+            }
+        }
+        return res;
+    }
+
+    public static void main(String[] args) {
+        int[] a = {1, 2, 2, 3, 3, 4, 5, 6};
+        int[] b = {2, 2, 3, 5};
+        System.out.println("brute: " + intersectionBrute(a, b));
+        System.out.println("better: " + intersectionBetter(a, b));
+        System.out.println("optimal: " + intersectionOptimal(a, b));
+    }
 }
