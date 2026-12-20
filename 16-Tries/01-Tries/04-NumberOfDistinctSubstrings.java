@@ -24,4 +24,33 @@ class NumberOfDistinctSubstrings {
         }
         return set.size();
     }
+
+    // Optimal: each new trie node created while inserting suffixes is a unique substring
+    static class Node {
+        Node[] next = new Node[26];
+    }
+
+    static int countOptimal(String s) {
+        if (s == null) return 0;
+        Node root = new Node();
+        int count = 1; // empty substring
+        for (int i = 0; i < s.length(); i++) {
+            Node cur = root;
+            for (int j = i; j < s.length(); j++) {
+                int idx = s.charAt(j) - 'a';
+                if (cur.next[idx] == null) {
+                    cur.next[idx] = new Node();
+                    count++;
+                }
+                cur = cur.next[idx];
+            }
+        }
+        return count;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(countBrute("abab"));
+        System.out.println(countOptimal("sds"));
+        System.out.println(countOptimal("abc"));
+    }
 }
