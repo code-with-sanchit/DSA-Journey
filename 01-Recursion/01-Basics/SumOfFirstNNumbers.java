@@ -20,4 +20,12 @@ class SumOfFirstNNumbers {
         }
         return total;
     }
+
+    // Better: recursive definition sum(n) = n + sum(n - 1)
+    static long sumRecursive(int n) {
+        if (n <= 0) {
+            return 0;
+        }
+        return n + sumRecursive(n - 1);
+    }
 }
