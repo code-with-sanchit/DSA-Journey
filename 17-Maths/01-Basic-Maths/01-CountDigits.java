@@ -17,4 +17,16 @@ class CountDigits {
         while (x > 0) { cnt++; x /= 10; }
         return cnt;
     }
+
+    // Optimal: log10 formula
+    static int countOptimal(int n) {
+        if (n == 0) return 1;
+        return (int) Math.floor(Math.log10(Math.abs((long) n))) + 1;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(countBrute(12345));
+        System.out.println(countOptimal(0));
+        System.out.println(countOptimal(-987));
+    }
 }
