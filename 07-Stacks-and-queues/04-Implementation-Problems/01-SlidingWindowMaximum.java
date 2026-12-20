@@ -24,4 +24,26 @@ class SlidingWindowMaximum {
         }
         return res;
     }
+
+    // Optimal: monotonic decreasing deque holds useful candidate indices
+    static int[] maxWindowOptimal(int[] arr, int k) {
+        if (arr == null || arr.length == 0 || k <= 0 || k > arr.length) return new int[0];
+        int n = arr.length;
+        int[] res = new int[n - k + 1];
+        Deque<Integer> dq = new ArrayDeque<>();
+        for (int i = 0; i < n; i++) {
+            if (!dq.isEmpty() && dq.peekFirst() <= i - k) dq.pollFirst();
+            while (!dq.isEmpty() && arr[dq.peekLast()] <= arr[i]) dq.pollLast();
+            dq.offerLast(i);
+            if (i >= k - 1) res[i - k + 1] = arr[dq.peekFirst()];
+        }
+        return res;
+    }
+
+    public static void main(String[] args) {
+        int[] a = {1, 3, -1, -3, 5, 3, 6, 7};
+        System.out.println(Arrays.toString(maxWindowBrute(a, 3)));
+        System.out.println(Arrays.toString(maxWindowOptimal(a, 3)));
+        System.out.println(Arrays.toString(maxWindowOptimal(new int[]{4, 2, 1}, 1)));
+    }
 }
