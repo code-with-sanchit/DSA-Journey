@@ -39,4 +39,29 @@ class KthSmallestAndLargestInBST {
         inorder(root, state, k);
         return state[1];
     }
+
+    // Kth largest using reverse inorder (Right -> Root -> Left)
+    static void revInorder(Node r, int[] state, int k) {
+        if (r == null || state[0] >= k) return;
+        revInorder(r.right, state, k);
+        if (++state[0] == k) {
+            state[1] = r.val;
+            return;
+        }
+        revInorder(r.left, state, k);
+    }
+
+    static int kthLargest(Node root, int k) {
+        if (root == null || k <= 0) return -1;
+        int[] state = {0, -1};
+        revInorder(root, state, k);
+        return state[1];
+    }
+
+    public static void main(String[] args) {
+        Node r = sampleBST();
+        System.out.println("2nd smallest: " + kthSmallest(r, 2));
+        System.out.println("2nd largest: " + kthLargest(r, 2));
+        System.out.println("out of range: " + kthSmallest(r, 99));
+    }
 }
