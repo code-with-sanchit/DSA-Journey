@@ -25,4 +25,38 @@ class SumOfSubarrayRanges {
         }
         return total;
     }
+
+    // Optimal: sum(subarray max) - sum(subarray min) via monotonic stacks
+    static long sumContribution(int[] arr, boolean isMax) {
+        int n = arr.length;
+        int[] prev = new int[n], next = new int[n];
+        Stack<Integer> st = new Stack<>();
+        for (int i = 0; i < n; i++) {
+            while (!st.isEmpty() && (isMax ? arr[st.peek()] < arr[i] : arr[st.peek()] > arr[i])) st.pop();
+            prev[i] = st.isEmpty() ? -1 : st.peek();
+            st.push(i);
+        }
+        st.clear();
+        for (int i = n - 1; i >= 0; i--) {
+            while (!st.isEmpty() && (isMax ? arr[st.peek()] <= arr[i] : arr[st.peek()] >= arr[i])) st.pop();
+            next[i] = st.isEmpty() ? n : st.peek();
+            st.push(i);
+        }
+        long sum = 0;
+        for (int i = 0; i < n; i++) {
+            sum += (long) arr[i] * (i - prev[i]) * (next[i] - i);
+        }
+        return sum;
+    }
+
+    static long rangesOptimal(int[] arr) {
+        if (arr == null || arr.length == 0) return 0;
+        return sumContribution(arr, true) - sumContribution(arr, false);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(rangesBrute(new int[]{1, 2, 3}));
+        System.out.println(rangesOptimal(new int[]{1, 3, 3}));
+        System.out.println(rangesOptimal(new int[]{4, -2, -3, 4, 1}));
+    }
 }
